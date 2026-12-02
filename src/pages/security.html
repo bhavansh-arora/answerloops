@@ -1,0 +1,100 @@
+<!--meta {"out":"security.html","title":"Security & data handling | answerLoops","description":"What answerLoops can see in each channel, what the AI processes, how keys are encrypted, where data is hosted, how deletion works, and how every change is security-scanned. Self-host for full control.","nav":"security","og":"security","ogTitle":"What we see, what we keep, how it’s protected"} -->
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Security &amp; data</p>
+      <h1 data-words>What it sees. What it keeps. <em>How it’s protected.</em></h1>
+      <p class="hero-sub" data-reveal>Plain answers to the questions a community or IT lead asks before connecting a support tool — and the open source code to check them against.</p>
+      <div class="btn-row" data-reveal><a class="btn btn-ghost-dark" href="{{githubUrl}}" rel="noopener">{{icon:github}} Read the source</a><a class="btn btn-ghost-dark" href="mailto:{{securityEmail}}">Report a vulnerability</a></div>
+    </div>
+    <div class="scorecard" data-reveal data-note="Real, checkable signals only: open source licence, Cycode scanning on every PR, and the current site’s own scan result (94 overall, Design 100, Security 100).">
+      <div class="score-tile"><b>94</b><span>answerloops.com site scan</span></div>
+      <div class="score-tile"><b>100</b><span>Design score</span></div>
+      <div class="score-tile"><b>100</b><span>Security score</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">The short version</p><h2 class="h-xl" data-words>Six things to know <em>before you connect.</em></h2></div>
+      <p class="lead" data-reveal>All taken from answerLoops’ privacy policy and security docs, rewritten in plain English.</p>
+    </div>
+    <div class="sec-grid" data-note="Security detail was thin on the old site. These cards turn the privacy policy and security-scanning docs into something a community manager can forward to IT.">
+      <article class="sec-card" data-reveal>{{icon:eye}}<h3>It only sees what you connect</h3><p>Each channel grants just enough access to answer questions there. Channel content is used only to create tickets and generate answers — never for anything else.</p></article>
+      <article class="sec-card" data-reveal>{{icon:lock}}<h3>Keys and tokens are encrypted</h3><p>Channel tokens, bot secrets and your AI provider keys are encrypted at rest. Saved keys are never displayed again.</p></article>
+      <article class="sec-card" data-reveal>{{icon:shield}}<h3>Your content isn’t used for training</h3><p>answerLoops does not use ticket, message or knowledge-base content to train models it operates. It doesn’t sell personal data or use it for advertising.</p></article>
+      <article class="sec-card" data-reveal>{{icon:users}}<h3>Access is scoped to your team</h3><p>Your organisation’s data is visible only to your team members, enforced at the database query layer.</p></article>
+      <article class="sec-card" data-reveal>{{icon:bug}}<h3>Every change is scanned</h3><p>Dependency, secret and code analysis run through Cycode on every pull request. The container image is scanned with Trivy and Snyk; Zizmor audits the GitHub Actions workflows.</p></article>
+      <article class="sec-card" data-reveal>{{icon:trash}}<h3>Deletion is real</h3><p>Disconnect a channel and its credentials are deleted immediately. Delete your organisation and everything is purged after a 30-day grace period.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Channel by channel</p><h2 class="h-xl" data-words>Exactly what answerLoops <em>can read.</em></h2></div>
+    <div data-reveal>
+      <table class="data-table">
+        <tbody>
+          <tr><th scope="row">Discord</th><td>Messages in the channels and threads the bot is added to.</td></tr>
+          <tr><th scope="row">Slack</th><td>The specific {{term:oauth}} scopes your workspace approves, for the channels you connect.</td></tr>
+          <tr><th scope="row">Google Chat</th><td>Messages posted in a paired space. Not used to develop or train general-purpose AI models.</td></tr>
+          <tr><th scope="row">Discourse &amp; Circle</th><td>Posts and comments from the categories or spaces you connect.</td></tr>
+          <tr><th scope="row">GitHub</th><td>Issues and Discussions in the repositories you select, via a GitHub App.</td></tr>
+          <tr><th scope="row">Telegram</th><td>Messages sent to the bot directly, or in groups it’s added to.</td></tr>
+          <tr><th scope="row">Email</th><td>Messages forwarded to your connected address, or sent via a Gmail/Outlook mailbox with send-only scopes — the inbox is never read.</td></tr>
+          <tr><th scope="row">Website widget</th><td>Visitor messages, and an email address only if the visitor provides one. Answers come from published articles only — never past tickets or internal notes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">AI processing</p>
+      <h2 class="h-xl" data-words>Where your content <em>goes for an answer.</em></h2>
+      <p class="lead" data-reveal>To draft and review a reply, the model sees the question, the relevant knowledge and recent conversation context.</p>
+      <ul class="ticks" data-reveal>
+        <li>{{icon:check}}<span><strong>Included AI usage:</strong> processed through model access provided by answerLoops.</span></li>
+        <li>{{icon:check}}<span><strong>Your own provider:</strong> processed by that provider under its terms. Chat and search ({{term:embeddings}}) providers are configured separately.</span></li>
+        <li>{{icon:check}}<span><strong>Your own models:</strong> on Enterprise or self-hosted, nothing has to leave your infrastructure.</span></li>
+      </ul>
+    </div>
+    <div class="sec-grid" style="grid-template-columns:1fr">
+      <article class="sec-card" data-reveal>{{icon:globe}}<h3>Hosted in the United States</h3><p>If you use answerLoops from outside the US, your data is transferred to and processed in the US.</p></article>
+      <article class="sec-card" data-reveal>{{icon:card}}<h3>Payments by Stripe</h3><p>answerLoops stores Stripe customer and subscription IDs — never card numbers.</p></article>
+      <article class="sec-card" data-reveal>{{icon:server}}<h3>Sub-processors</h3><ul><li>Stripe — payments</li><li>Resend — transactional email</li><li>Cloud hosting and database providers</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Full control</p><h2 class="h-xl" data-words>Or run it on <em>your own servers.</em></h2></div>
+      <p class="lead" data-reveal>The self-hosted edition is free under {{term:agpl}}. You become the data controller, choose your models, and keep everything inside your network.</p>
+    </div>
+    <div class="fits">
+      <article class="fit-card" data-reveal><span class="fit-num mono">Already covered</span><h3>Scanned before you pull</h3><p>Every change is checked for vulnerable dependencies, leaked credentials and code-level issues before it merges — it’s already in the code you <code>git clone</code> or <code>docker pull</code>.</p></article>
+      <article class="fit-card" data-reveal><span class="fit-num mono">Yours to set</span><h3>Six settings to get right</h3><p>Set an ENCRYPTION_KEY and a unique AUTH_SECRET, put TLS in front, treat webhook secrets like API keys, and keep Postgres off the public internet.</p><a class="textlink" href="https://answerloops.com/docs/self-hosting/security-scanning" rel="noopener">Security checklist {{icon:arrow}}</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Reporting &amp; requests</p><h2 class="h-xl" data-words>Found something? <em>Tell us privately.</em></h2></div>
+    <div class="faq" data-reveal>
+      <details open><summary>How do I report a vulnerability?</summary><div class="ans"><p>Email <a href="mailto:{{securityEmail}}">{{securityEmail}}</a> with a description, steps to reproduce and the affected component — not a public GitHub issue. You’ll get an acknowledgement within 3 business days, an estimated timeline once confirmed, and a note when the fix ships.</p></div></details>
+      <details><summary>Can I ask for specific data to be deleted?</summary><div class="ans"><p>Yes. Email answerLoops and they’ll act on the request within 30 days. Most rights — access, correction, deletion, portability — can also be exercised from Settings.</p></div></details>
+      <details><summary>What happens to content after I disconnect a channel?</summary><div class="ans"><p>Its stored credentials are deleted immediately and new content stops coming in. Content ingested before disconnecting stays in your ticket and knowledge-base history until your organisation is deleted.</p></div></details>
+      <details><summary>Do you offer a DPA, SSO or audit logs?</summary><div class="ans"><p>For SSO, audit logs, retention, DPA or BAA requirements and service commitments, <a href="{{talkUrl}}">talk to answerLoops</a> about Enterprise.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{{> cta}}

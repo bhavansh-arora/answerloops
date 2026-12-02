@@ -1,0 +1,146 @@
+<!--meta {"out":"pricing.html","title":"Pricing — Standard, Pro and Enterprise | answerLoops","description":"answerLoops Standard from $39/month billed annually ($49 monthly), Pro from $119 ($149 monthly), Enterprise custom. 14-day free trial with every feature, no card. Usage limits explained in plain English.","nav":"pricing","og":"pricing","ogTitle":"Clear prices. Limits in plain English.","schema":"<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How much does answerLoops cost?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Standard is $49 a month and Pro is $149 a month, or $39 and $119 a month billed annually. Enterprise has custom pricing. Every hosted plan starts with a free 14-day trial, and the self-hosted edition is free under AGPL-3.0.\"}},{\"@type\":\"Question\",\"name\":\"What happens at the monthly limit?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Standard pauses automatic replies at 500; new questions remain available for your team. Pro includes 3,000 and continues beyond that at $5 per additional block of 100, rounded up. Enterprise has no reply limit.\"}},{\"@type\":\"Question\",\"name\":\"What counts toward my AI reply allowance?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"An AI reply is an answer answerLoops posts on its own, with confidence above your threshold and no person stepping in. Drafts held for your team to review do not count, including ones a team member later approves or edits.\"}}]}</script>"} -->
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Pricing</p>
+      <h1 data-words>Clear prices. <em>Limits in plain English.</em></h1>
+      <p class="hero-sub" data-reveal>Every hosted plan includes AI usage, every channel and the website widget. Start with a 14-day trial of everything — no card.</p>
+    </div>
+    <div data-reveal>
+      <div class="bill-toggle" role="group" aria-label="Billing period"><button type="button" data-bill="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill="annual" aria-pressed="true">Annual <span class="save">Save 20%+</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg" style="padding-top:var(--s-8)">
+  <div class="wrap">
+    {{> plans}}
+    <div class="selfhost" data-reveal>
+      {{icon:server:ico-big}}
+      <div><h3 class="h-md">Self-hosted — free</h3><p style="color:var(--text-2);margin-top:6px">The full software under {{term:agpl}}, with no subscription or reply limit. You run it, and cover hosting and AI costs.</p></div>
+      <a class="btn btn-ghost" href="{{selfHostUrl}}" rel="noopener">Self-hosting guide</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="limits" data-note="The usage rules that were buried in an FAQ answer are now a plain-English explainer right under the prices.">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">How usage works</p><h2 class="h-xl" data-words>What happens when you <em>hit the limit?</em></h2></div>
+      <p class="lead" data-reveal>Three rules, no small print.</p>
+    </div>
+    <div class="fits">
+      <article class="fit-card" data-reveal><span class="fit-num mono">01 · What counts</span><h3>Only answers that post on their own</h3><p>An “AI reply” is an answer answerLoops posts by itself — above your confidence threshold, with no person stepping in. Drafts your team approves or edits don’t count. Answers made through MCP or the API count when they meet the threshold. The allowance renews each calendar month, on annual plans too.</p></article>
+      <article class="fit-card" data-reveal><span class="fit-num mono">02 · At the limit</span><h3>Standard pauses. Pro keeps going.</h3><p><strong>Standard</strong> pauses automatic replies at 500; new questions still reach your team. <strong>Pro</strong> includes 3,000, then $5 per extra 100 (rounded up). <strong>Enterprise</strong> has no limit.</p></article>
+      <article class="fit-card" data-reveal><span class="fit-num mono">03 · AI usage</span><h3>Drafting uses included AI usage</h3><p>Every question the AI works on uses some of your plan’s included AI usage — including drafts held for review. Long questions and sources use more, so a plan can run out of AI usage before its reply allowance. Then drafting pauses until next month (the trial’s doesn’t reset).</p></article>
+      <article class="fit-card" data-reveal style="background:var(--navy);color:var(--on-dark);border-color:transparent"><span class="fit-num mono" style="color:var(--teal-hi)">The fix · any plan</span><h3 style="color:#fff">Connect your own AI provider</h3><p style="color:var(--on-dark-2)">Connect an Anthropic, OpenAI or other supported account and the usage limit is gone. You pay that provider directly for drafting, review and search — answerLoops adds no markup.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg" id="picker" data-note="“Which plan fits” picker: three quick questions, a recommendation with reasons, and what the limit means for that plan. Pre-fills from the calculator via ?q=.">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Which plan fits?</p>
+      <h2 class="h-xl" data-words>Three questions. <em>One honest answer.</em></h2>
+    </div>
+    <div class="tool" data-picker data-reveal>
+      <div class="tool-in">
+        <fieldset>
+          <legend>Roughly how many member questions a month?</legend>
+          <div class="opts cols">
+            <label class="opt"><input type="radio" name="vol" value="low" checked><span>Under 500</span></label>
+            <label class="opt"><input type="radio" name="vol" value="mid"><span>500 – 3,000</span></label>
+            <label class="opt"><input type="radio" name="vol" value="high"><span>More than 3,000</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Anything you know you’ll need?</legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="need" value="pro-gaps" data-label="knowledge-gap reports"><span>See which questions my docs don’t answer <i class="badge pro">Pro</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="pro-route" data-label="escalation routing"><span>Send tough questions to the right teammate <i class="badge pro">Pro</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="pro-csat" data-label="satisfaction ratings"><span>Let members rate the answers <i class="badge pro">Pro</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="pro-brand" data-label="an unbranded widget"><span>Remove answerLoops branding from the widget <i class="badge pro">Pro</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="ent-models" data-label="local or custom models"><span>Use our own or local AI models <i class="badge ent">Enterprise</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="ent-sla" data-label="reply-time breach alerts"><span>Alerts when a reply-time target is missed <i class="badge ent">Enterprise</i></span></label>
+            <label class="opt"><input type="checkbox" name="need" value="ent-migrate" data-label="migration help"><span>Help moving from another support tool <i class="badge ent">Enterprise</i></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Where should it run?</legend>
+          <div class="opts cols">
+            <label class="opt"><input type="radio" name="host" value="hosted" checked><span>Hosted by answerLoops</span></label>
+            <label class="opt"><input type="radio" name="host" value="self"><span>On our own server</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="tool-out" aria-live="polite">
+        <span class="mono" style="color:var(--teal-hi)">Your best fit</span>
+        <div><div class="pick-plan" data-pick-plan>Standard</div><div class="pick-price" data-pick-price></div></div>
+        <ul class="pick-why" data-pick-why></ul>
+        <div class="limit-box"><h4 data-limit-h></h4><p data-limit-p></p></div>
+        <a class="btn btn-cta" href="{{trialUrl}}" data-pick-cta data-trial="{{trialUrl}}" data-talk="{{talkUrl}}" data-self="{{selfHostUrl}}">Start your 14-day free trial</a>
+        <p class="tool-note">Every trial includes Pro features, so you can try them before you choose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="calculator">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Hours-saved calculator</p><h2 class="h-xl" data-words>Is it worth it for <em>your volume?</em></h2></div>
+      <p class="lead" data-reveal>Plug in your numbers. Every assumption is editable.</p>
+    </div>
+    {{> calculator}}
+  </div>
+</section>
+
+<section class="sec mintbg" id="compare">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Compare plans</p><h2 class="h-xl" data-words>Where the plans <em>differ.</em></h2></div>
+    <div class="cmp-wrap" data-reveal tabindex="0" role="region" aria-label="Plan comparison table">
+      <table class="cmp">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Standard</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Usage</td></tr>
+          <tr><td>Estimated AI replies / month</td><td>500</td><td>3,000</td><td>Unlimited</td></tr>
+          <tr><td>Beyond the monthly limit</td><td>Pauses at 500</td><td>$5 per 100</td><td>—</td></tr>
+          <tr><td>{{term:mcp}} / Agent API rate limit</td><td>50 req/min</td><td>150 req/min</td><td>300 req/min</td></tr>
+          <tr class="grp"><td colspan="4">In every plan</td></tr>
+          <tr><td>All 9 channels + website widget with lead capture</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Knowledge from files, URLs, GitHub, Notion</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Bring your own AI provider</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Multi-language AI responses · CSV export</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="grp"><td colspan="4">Added in Pro</td></tr>
+          <tr><td>Knowledge-gap dashboard + review queue</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Automatic escalation routing</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Member satisfaction ratings ({{term:csat}})</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Simulation / dry-run against past tickets</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>White-label widget · priority support</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="grp"><td colspan="4">Added in Enterprise</td></tr>
+          <tr><td>Local and custom models (Ollama, vLLM, any compatible endpoint)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>{{term:sla}} + automatic breach alerting</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Unlimited data retention · migration help · custom invoicing</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <span class="scroll-hint">Swipe the table sideways to compare all plans.</span>
+    <p style="margin-top:var(--s-5);color:var(--text-2)" data-reveal>Need SSO, audit logs, a DPA or BAA, or service commitments? <a href="{{talkUrl}}" style="color:var(--teal-2);font-weight:600">Talk to us</a>.</p>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Billing &amp; trial</p><h2 class="h-xl" data-words>Billing <em>questions.</em></h2></div>
+    <div class="faq" data-reveal>
+      <details><summary>How much does answerLoops cost?</summary><div class="ans"><p>Standard is $49 a month and Pro is $149 a month, or $39 and $119 a month billed annually. Enterprise has custom pricing. Every hosted plan starts with a free 14-day trial, and the self-hosted edition is free under AGPL-3.0.</p></div></details>
+      <details><summary>What does the trial include?</summary><div class="ans"><p>Every new hosted account gets one free 14-day trial with every feature included. No card is required and there is no obligation. When it ends you choose a plan and add a card to continue; nothing is charged before then. AI usage is included during the trial, up to a limit, so you can try everything without a provider key.</p></div></details>
+      <details><summary>Are AI model costs included?</summary><div class="ans"><p>Yes — hosted plans include AI usage. If you connect your own provider instead, it bills model usage directly, including drafting, review and knowledge search, and answerLoops adds no markup. Supported provider accounts work on every plan; custom model endpoints need Enterprise or self-hosting.</p></div></details>
+      <details><summary>Can I change or cancel my plan?</summary><div class="ans"><p>Use Billing in your workspace. Upgrades can apply immediately with a prorated charge. Downgrades and cancellations take effect at the end of the paid period. Cancel during the trial to avoid the first charge.</p></div></details>
+      <details><summary>What does self-hosting cost?</summary><div class="ans"><p>The software is available under AGPL-3.0 without a hosted subscription or AI reply limit. You cover infrastructure and model costs and operate the deployment. Contact answerLoops if you need migration help or a support agreement.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{{> cta}}

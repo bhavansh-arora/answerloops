@@ -1,0 +1,109 @@
+<!--meta {"out":"how-it-works.html","title":"How answerLoops works — draft, review, approve, reuse","description":"How a member's question becomes a reviewed answer: answerLoops drafts from your docs, a separate Review agent checks it against the sources, your team approves, and the answer is saved for next time.","nav":"how","og":"how","ogTitle":"How a question becomes a reviewed answer"} -->
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h1 data-words>How a question becomes a <em>reviewed answer.</em></h1>
+      <p class="hero-sub" data-reveal>answerLoops records the question, finds the right articles, drafts a reply and runs a separate AI review. Your channel settings decide whether the reply posts on its own or waits for your team.</p>
+      <div class="btn-row" data-reveal><a class="btn btn-cta magnetic" href="{{trialUrl}}">Start your free trial {{icon:arrow}}</a><a class="btn btn-ghost-dark" href="/#loop">Play the answer loop</a></div>
+    </div>
+    <div class="hv" data-reveal aria-hidden="true">
+      <div class="chatcard">
+        <div class="chat-top">{{icon:shield}}<b>Two agents, two jobs</b></div>
+        <div class="chat-body">
+          <div class="draft"><div class="draft-h"><span class="mono">answerLoops agent</span><span class="mono">writes</span></div><p>Searches your knowledge base and drafts a reply that cites the articles it used.</p></div>
+          <div class="review"><div class="review-h">{{icon:check}}Review agent <small>checks</small></div><p style="margin-top:8px;font-size:.9rem">Compares the draft with those same articles and scores how confident it is — never its own work.</p></div>
+          <div class="actions"><span class="approve">Your team decides</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Five steps</p><h2 class="h-xl" data-words>The loop, <em>step by step.</em></h2></div>
+      <p class="lead" data-reveal>Scroll — each step stacks on the last, the way the work actually builds up.</p>
+    </div>
+    <div class="stack" data-stack data-note="Stacking cards: each step pins and the previous one eases back, so the sequence reads as one continuous process.">
+      <article class="stack-card" style="--i:0">
+        <div><span class="stack-num">01 / Question</span><h3 style="margin-top:var(--s-4)">A question is asked in your community</h3><p style="margin-top:var(--s-4)">A member posts in Discord, Slack, Discourse or another connected channel. answerLoops picks it up and saves it as a ticket, with the full conversation attached.</p>
+        <ul style="margin-top:var(--s-5)"><li>{{icon:check}}The ticket shows which channel it came from</li><li>{{icon:check}}Category and priority help your team sort the queue</li><li>{{icon:check}}Replies go back to the conversation where it started</li></ul></div>
+        <div class="stack-vis"><img src="/assets/img/shots/tickets-list.webp" width="1600" height="1000" loading="lazy" alt="The answerLoops ticket list, with questions from several channels."></div>
+      </article>
+      <article class="stack-card" style="--i:1">
+        <div><span class="stack-num">02 / answerLoops agent</span><h3 style="margin-top:var(--s-4)">It writes an answer from your docs</h3><p style="margin-top:var(--s-4)">It searches your knowledge base for the articles that cover the question and writes a reply that cites them.</p>
+        <ul style="margin-top:var(--s-5)"><li>{{icon:check}}Import documentation, files, GitHub content and Notion pages</li><li>{{icon:check}}Add reviewed resolutions to the knowledge base</li><li>{{icon:check}}The public widget searches published knowledge only</li></ul></div>
+        <div class="stack-vis"><img src="/assets/img/shots/knowledge-base.webp" width="1600" height="1000" loading="lazy" alt="The answerLoops knowledge base with imported sources."></div>
+      </article>
+      <article class="stack-card dark-card" style="--i:2">
+        <div><span class="stack-num">03 / Review agent</span><h3 style="margin-top:var(--s-4)">A second agent verifies the answer</h3><p style="margin-top:var(--s-4)">A separate Review agent checks the reply against those same articles and scores how confident it is that the answer is supported. A single model drafting and scoring itself has no independent view — this one does.</p>
+        <ul style="margin-top:var(--s-5)"><li>{{icon:check}}Finding the right article ≠ staying faithful to it — the review checks the second part</li><li>{{icon:check}}The score measures support from sources, not how fluent the draft reads</li></ul></div>
+        <div class="stack-vis"><img src="/assets/img/shots/ticket-detail-review.webp" width="1600" height="1000" loading="lazy" alt="A ticket showing the AI draft next to the Review agent's checks and confidence."></div>
+      </article>
+      <article class="stack-card" style="--i:3">
+        <div><span class="stack-num">04 / Your team</span><h3 style="margin-top:var(--s-4)">You approve it — or let it post</h3><p style="margin-top:var(--s-4)"><strong>Default:</strong> nothing is posted until someone approves, edits or dismisses it. <strong>Optional:</strong> turn on auto-reply for a channel, and only answers above your confidence threshold post on their own. Everything else still comes to your team.</p>
+        <ul style="margin-top:var(--s-5)"><li>{{icon:check}}Auto-reply is set per channel, and off until you turn it on</li><li>{{icon:check}}On Pro, test your settings against past tickets before going live</li></ul></div>
+        <div class="stack-vis"><img src="/assets/img/shots/simulation.webp" width="1600" height="578" loading="lazy" alt="Simulation mode: testing reply settings against past tickets."></div>
+      </article>
+      <article class="stack-card dark-card" style="--i:4">
+        <div><span class="stack-num">05 / Knowledge base</span><h3 style="margin-top:var(--s-4)">Useful answers become articles</h3><p style="margin-top:var(--s-4)">Your team decides which resolved answers should be reusable, reviews the explanation, and saves it. Update articles when your product changes; on Pro, knowledge-gap reports show which docs are missing.</p>
+        <ul style="margin-top:var(--s-5)"><li>{{icon:check}}Members flag answers as wrong or out of date — grouped by the article they cited (Pro)</li><li>{{icon:check}}Fix one article and clear every flag that pointed at it</li></ul></div>
+        <div class="stack-vis"><img src="/assets/img/shots/knowledge-base-articles.webp" width="1600" height="1000" loading="lazy" alt="Knowledge base articles in answerLoops."></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap conf-explain">
+    <div>
+      <p class="eyebrow">The confidence score</p>
+      <h2 class="h-xl" data-words>What the number <em>does — and doesn’t — mean.</em></h2>
+      <p class="lead" data-reveal>“High confidence” means an independent check found the answer supported by the cited articles. It is not a promise the answer is correct, and a higher threshold doesn’t guarantee it. It makes the reviewer more selective about what may post on its own.</p>
+      <div class="callout" data-reveal><p><strong>Every draft gets reviewed, auto-reply or not.</strong> With auto-reply off, a person approves each draft and still sees the score — so you can watch the pattern before trusting it.</p></div>
+    </div>
+    <div class="thresh" data-thresh data-reveal>
+      <div class="thresh-top"><label for="th2">Auto-reply threshold</label><span class="thresh-val" data-thresh-val>85%</span></div>
+      <input class="range" id="th2" type="range" min="50" max="99" value="85">
+      <ul class="drafts">
+        <li data-score="94"><span>Draft: powering the arm from a 3S pack</span><span class="score">94%</span><span class="route"></span></li>
+        <li data-score="81"><span>Draft: firmware update steps</span><span class="score">81%</span><span class="route"></span></li>
+        <li data-score="58"><span>Draft: refund for a damaged kit</span><span class="score">58%</span><span class="route"></span></li>
+      </ul>
+      <p class="thresh-foot">Example drafts for illustration only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">When the docs don’t cover it</p>
+      <h2 class="h-xl" data-words>No answer is better than <em>a made-up one.</em></h2>
+      <p class="lead" data-reveal>If no article covers the question, or the reviewer isn’t confident, the question stays in your team’s queue. Nothing is guessed and posted.</p>
+      <ul class="ticks" data-reveal>
+        <li>{{icon:check}}<span>Your team takes over in the same conversation.</span></li>
+        <li>{{icon:check}}<span>On the website widget, visitors can leave an email so you can follow up.</span></li>
+        <li>{{icon:check}}<span>On Pro, the question lands in your Review queue and the knowledge-gaps report, most-asked first, so you know which article to write.</span></li>
+      </ul>
+    </div>
+    <div data-reveal class="shot" data-parallax><img src="/assets/img/shots/knowledge-gaps.webp" width="1600" height="1000" loading="lazy" alt="Knowledge gaps report listing the most-asked unanswered questions."></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">Where it runs</p>
+      <h2 class="h-xl" data-words>Hosted by answerLoops, <em>or on your own server.</em></h2>
+    </div>
+    <div class="fits" style="max-width:980px;margin-inline:auto">
+      <article class="fit-card" data-reveal><span class="fit-num mono">Hosted</span><h3>Start in minutes</h3><p>AI usage is included, so you don’t need an AI account. Connect a channel, add your docs and review the first drafts. 14-day trial, no card.</p><a class="textlink" href="/pricing.html">See plans {{icon:arrow}}</a></article>
+      <article class="fit-card" data-reveal><span class="fit-num mono">Self-hosted</span><h3>Run it yourself, free</h3><p>The source is open under {{term:agpl}}. Deploy with Docker Compose; you cover hosting and AI costs. Every feature is unlocked.</p><a class="textlink" href="{{selfHostUrl}}" rel="noopener">Self-hosting quickstart {{icon:arrow}}</a></article>
+    </div>
+  </div>
+</section>
+
+{{> cta}}

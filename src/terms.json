@@ -1,0 +1,12 @@
+{
+  "mcp": { "word": "MCP", "plain": "a standard plug that lets AI assistants such as Claude, ChatGPT or Cursor search your knowledge base and open tickets" },
+  "api": { "word": "REST API", "plain": "a way for your developers' own tools to ask answerLoops for answers or create tickets" },
+  "sla": { "word": "SLA", "plain": "the reply-time target you promise members, such as “first reply within 4 hours”" },
+  "agpl": { "word": "AGPL-3.0", "plain": "an open-source licence: the code is public and free to run yourself" },
+  "byok": { "word": "bring your own AI provider", "plain": "connect your own OpenAI, Anthropic or similar account and pay them directly, which removes the monthly AI limit" },
+  "deflection": { "word": "deflection rate", "plain": "the share of questions answered without a person having to write the reply" },
+  "csat": { "word": "CSAT", "plain": "thumbs-up / thumbs-down ratings members give the answers" },
+  "oauth": { "word": "OAuth", "plain": "the “Sign in with…” style permission screen, so you never hand over a password" },
+  "embeddings": { "word": "embeddings", "plain": "a searchable index of your articles, so the AI can find the right ones" },
+  "selfhost": { "word": "self-host", "plain": "run answerLoops on your own server instead of ours" }
+}

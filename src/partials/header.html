@@ -1,0 +1,54 @@
+<header class="hdr" data-hdr>
+  <div class="hdr-in wrap">
+    <a class="brand" href="/" aria-label="answerLoops home">{{mark:brand-mark}}<span class="brand-word">answer<b>Loops</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/how-it-works.html"{{cur_how}}>How it works</a>
+      <a href="/integrations.html"{{cur_integrations}}>Integrations</a>
+      <div class="nav-drop" data-drop>
+        <a href="/use-cases/"{{cur_usecases}} class="nav-drop-btn" aria-haspopup="true">Use cases <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <div class="nav-drop-panel">
+          <a href="/use-cases/community-managers.html"><span class="mono">01</span>Community managers</a>
+          <a href="/use-cases/courses-memberships.html"><span class="mono">02</span>Course &amp; membership teams</a>
+          <a href="/use-cases/support-teams.html"><span class="mono">03</span>Customer support teams</a>
+          <a href="/use-cases/devrel-open-source.html"><span class="mono">04</span>DevRel &amp; open-source</a>
+          <a href="/use-cases/creators.html"><span class="mono">05</span>Creators</a>
+          <a href="/use-cases/forum-moderators.html"><span class="mono">06</span>Forum moderators</a>
+        </div>
+      </div>
+      <a href="/pricing.html"{{cur_pricing}}>Pricing</a>
+      <a href="/security.html"{{cur_security}}>Security</a>
+      <a href="{{docsUrl}}" rel="noopener">Docs</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="plain-toggle" type="button" data-plain-toggle aria-pressed="false" title="Explain technical terms in plain English">
+        <span class="plain-switch" aria-hidden="true"></span><span class="plain-label">Plain English</span>
+      </button>
+      <a class="hdr-login" href="{{loginUrl}}">Log in</a>
+      <a class="btn btn-cta btn-sm magnetic" href="{{trialUrl}}">Start free trial</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mmenu"><span class="sr">Menu</span><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" data-mmenu hidden>
+  <div class="mmenu-in">
+    <nav class="mmenu-nav" aria-label="Mobile">
+      <a href="/"{{cur_home}}><span class="mono">00</span>Home</a>
+      <a href="/how-it-works.html"{{cur_how}}><span class="mono">01</span>How it works</a>
+      <a href="/integrations.html"{{cur_integrations}}><span class="mono">02</span>Integrations</a>
+      <a href="/use-cases/"{{cur_usecases}}><span class="mono">03</span>Use cases</a>
+      <a href="/pricing.html"{{cur_pricing}}><span class="mono">04</span>Pricing</a>
+      <a href="/security.html"{{cur_security}}><span class="mono">05</span>Security</a>
+    </nav>
+    <div class="mmenu-foot">
+      <button class="plain-toggle plain-toggle-lg" type="button" data-plain-toggle aria-pressed="false">
+        <span class="plain-switch" aria-hidden="true"></span><span class="plain-label">Explain tech terms in plain English</span>
+      </button>
+      <div class="mmenu-links">
+        <a href="{{docsUrl}}" rel="noopener">Docs</a>
+        <a href="{{loginUrl}}">Log in</a>
+        <a href="{{githubUrl}}" rel="noopener">GitHub</a>
+      </div>
+      <a class="btn btn-cta btn-block" href="{{trialUrl}}">Start your 14-day free trial {{icon:arrow}}</a>
+    </div>
+  </div>
+</div>

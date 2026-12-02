@@ -1,0 +1,111 @@
+<!--meta {"out":"integrations.html","title":"Integrations — Discord, Slack, Discourse, Circle, GitHub & more | answerLoops","description":"answerLoops works in Discord, Slack, Discourse, Circle, GitHub, Telegram, Email, Google Chat and a website widget. Learns from docs, files, GitHub and Notion. Works with OpenAI, Anthropic, Gemini and more.","nav":"integrations","og":"integrations","ogTitle":"Works wherever your community asks"} -->
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Integrations</p>
+      <h1 data-words>Works wherever your <em>community asks.</em></h1>
+      <p class="hero-sub" data-reveal>Nine places to answer, four ways to feed it knowledge, and a choice of AI providers. Every channel is on every plan.</p>
+      <div class="btn-row" data-reveal><a class="btn btn-cta magnetic" href="{{trialUrl}}">Connect your first channel {{icon:arrow}}</a></div>
+    </div>
+    <div class="chips" data-reveal aria-label="Channels" style="justify-content:flex-start">
+      <span class="chip">{{icon:discord:c-discord}}Discord</span><span class="chip">{{icon:slack}}Slack</span><span class="chip">{{icon:discourse}}Discourse</span><span class="chip">{{icon:circle:c-circle}}Circle</span><span class="chip">{{icon:github}}GitHub</span><span class="chip">{{icon:telegram:c-telegram}}Telegram</span><span class="chip">{{icon:email}}Email</span><span class="chip">{{icon:googlechat:c-googlechat}}Google Chat</span><span class="chip">{{icon:widget}}Website widget</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="channels">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Channels · every plan</p><h2 class="h-xl" data-words>Answer in the conversation <em>they started.</em></h2></div>
+      <p class="lead" data-reveal>Each channel only gets the access it needs to answer questions there. Content read from a channel is used to create tickets and generate answers — nothing else.</p>
+    </div>
+    <div class="int-grid" data-note="Each card says in plain words exactly what answerLoops can see in that channel — taken from the privacy policy, which most visitors never read.">
+      <article class="int" data-reveal>{{icon:discord:c-discord}}<h3>Discord</h3><p>The bot reads messages in the channels and threads it’s added to, to spot questions and post answers.</p></article>
+      <article class="int" data-reveal>{{icon:slack:c-slack}}<h3>Slack</h3><p>Your workspace approves specific permissions for reading and posting in the channels you connect.</p></article>
+      <article class="int" data-reveal>{{icon:discourse:c-discourse}}<h3>Discourse</h3><p>Posts and comments from the categories you connect become tickets; replies go back to the thread.</p></article>
+      <article class="int" data-reveal>{{icon:circle:c-circle}}<h3>Circle</h3><p>Posts and comments from the spaces your organisation connects.</p></article>
+      <article class="int" data-reveal>{{icon:github:c-github}}<h3>GitHub</h3><p>A GitHub App reads Issues and Discussions and writes comments, only in the repositories you select.</p></article>
+      <article class="int" data-reveal>{{icon:telegram:c-telegram}}<h3>Telegram</h3><p>The bot reads messages sent to it directly or in groups it’s added to.</p></article>
+      <article class="int" data-reveal>{{icon:email:c-email}}<h3>Email</h3><p>Forward to your connected address, or connect Gmail/Outlook with send-only access — your inbox is never read.</p></article>
+      <article class="int" data-reveal>{{icon:googlechat:c-googlechat}}<h3>Google Chat</h3><p>A paired space sends its messages to answerLoops. Not used to train any general-purpose AI model.</p></article>
+      <article class="int" data-reveal>{{icon:widget:c-widget}}<h3>Website widget</h3><p>A chat bubble for your site or docs. Answers from published articles only; visitors need no account.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg" id="knowledge">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Knowledge sources</p>
+      <h2 class="h-xl" data-words>Feed it what <em>you’ve already written.</em></h2>
+      <p class="lead" data-reveal>answerLoops builds a searchable index of your articles ({{term:embeddings}}), so the drafting agent can find and cite the right ones.</p>
+      <ul class="ticks" data-reveal>
+        <li>{{icon:link}}<span><strong>Documentation pages</strong> — import by URL.</span></li>
+        <li>{{icon:files}}<span><strong>Files</strong> — upload guides and FAQs.</span></li>
+        <li>{{icon:github}}<span><strong>GitHub repositories</strong> — READMEs, docs folders, troubleshooting guides.</span></li>
+        <li>{{icon:notion}}<span><strong>Notion workspaces</strong> — keep writing where you already write.</span></li>
+        <li>{{icon:book}}<span><strong>Saved resolutions</strong> — good answers from your own tickets, after review.</span></li>
+      </ul>
+    </div>
+    <div class="shot" data-reveal data-parallax><img src="/assets/img/shots/integrations.webp" width="1600" height="822" loading="lazy" alt="The answerLoops integrations settings page."></div>
+  </div>
+</section>
+
+<section class="sec dark" id="ai">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">AI providers</p><h2 class="h-xl" data-words>AI included. <em>Or bring your own.</em></h2></div>
+      <p class="lead" data-reveal>Hosted plans include AI usage, so you can start without an AI account. Want no monthly limit? Connect your own provider and pay them directly — answerLoops adds no markup.</p>
+    </div>
+    <div class="bento">
+      <article class="tile tile-dark b-6" data-reveal>
+        <span class="badge">Every plan</span>
+        <h3>Bring your own AI provider</h3>
+        <p>Connect an account with a supported AI service. Your key is encrypted at rest and never shown again in Settings.</p>
+        <div class="chips" style="margin-top:var(--s-3)"><span class="chip">{{icon:openai}}OpenAI</span><span class="chip">{{icon:anthropic}}Anthropic</span><span class="chip">{{icon:googlegemini}}Google Gemini</span><span class="chip">Groq</span><span class="chip">Mistral</span></div>
+      </article>
+      <article class="tile tile-dark b-6" data-reveal>
+        <span class="badge ent">Enterprise · or self-host</span>
+        <h3>Local and custom models</h3>
+        <p>Run on your own models with Ollama, vLLM or any compatible endpoint — on Enterprise, or on a self-hosted deployment.</p>
+        <div class="chips" style="margin-top:var(--s-3)"><span class="chip">{{icon:cpu}}Ollama</span><span class="chip">{{icon:cpu}}vLLM</span><span class="chip">{{icon:server}}Any compatible endpoint</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="agents" data-note="The plain-English switch lives right next to the jargon. The same switch is in the header and the mobile menu, and remembers the visitor’s choice.">
+  <div class="wrap split rev">
+    <div>
+      <p class="eyebrow">For AI agents · every hosted plan</p>
+      <h2 class="h-xl" data-words>Your agents can use it <em>too.</em></h2>
+      <p class="lead" data-reveal>Through {{term:mcp}} or the {{term:api}}, coding assistants, internal agents and custom tools can search your knowledge, read your FAQ and tickets, generate a reviewed answer, or hand a question to your team.</p>
+      <button class="plain-inline" type="button" data-plain-toggle aria-pressed="false" data-reveal><span class="plain-switch" aria-hidden="true"></span>Explain the tech terms in plain English</button>
+      <ul class="ticks" data-reveal>
+        <li>{{icon:check}}<span>Create an API key in Settings → API Keys and choose what the agent can access.</span></li>
+        <li>{{icon:check}}<span>Agents that support skills can use <strong>answerloops-operate</strong> for guided setup.</span></li>
+        <li>{{icon:check}}<span>Rate limits: 50 requests/min on Standard, 150 on Pro, 300 on Enterprise.</span></li>
+      </ul>
+      <a class="textlink" href="https://answerloops.com/docs/integrations/mcp" rel="noopener" data-reveal>Read the MCP guide {{icon:arrow}}</a>
+    </div>
+    <div class="mcp-box" data-reveal>
+      <div class="head"><span>answerLoops / MCP · tool directory</span><span>HTTP /api/mcp</span></div>
+      <ul>
+        <li><b>↳ search_kb</b><span>Find relevant answers in your knowledge base</span></li>
+        <li><b>↳ generate_answer</b><span>Generate a source-grounded, reviewed answer</span></li>
+        <li><b>↳ get_faq</b><span>Read your latest FAQ</span></li>
+        <li><b>↳ get_tickets</b><span>Retrieve support tickets</span></li>
+        <li><b>↳ create_ticket</b><span>Hand a question to your support workflow</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Pick your audience</p><h2 class="h-xl" data-words>See it set up for <em>teams like yours.</em></h2></div>
+    {{> audiences}}
+  </div>
+</section>
+
+{{> cta}}

@@ -1,0 +1,18 @@
+{
+  "name": "answerLoops",
+  "origin": "https://answerloops.codebunny.net",
+  "trialUrl": "https://app.answerloops.com/start-trial",
+  "loginUrl": "https://app.answerloops.com/login",
+  "talkUrl": "mailto:hello@answerloops.com?subject=answerLoops%20%E2%80%94%20custom%20setup",
+  "contactEmail": "hello@answerloops.com",
+  "securityEmail": "security@answerloops.com",
+  "docsUrl": "https://answerloops.com/docs",
+  "githubUrl": "https://github.com/answerLoops/answerLoops",
+  "xUrl": "https://x.com/answerLoops",
+  "changelogUrl": "https://answerloops.com/changelog",
+  "blogUrl": "https://answerloops.com/blog",
+  "aboutUrl": "https://answerloops.com/about",
+  "selfHostUrl": "https://answerloops.com/docs/quickstart-self-host",
+  "privacyUrl": "https://answerloops.com/privacy",
+  "termsUrl": "https://answerloops.com/terms"
+}

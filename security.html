@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security & data handling | answerLoops</title>
+<meta name="description" content="What answerLoops can see in each channel, what the AI processes, how keys are encrypted, where data is hosted, how deletion works, and how every change is security-scanned. Self-host for full control.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://answerloops.codebunny.net/security.html">
+<meta name="theme-color" content="#021a30">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="answerLoops">
+<meta property="og:title" content="Security & data handling | answerLoops">
+<meta property="og:description" content="What answerLoops can see in each channel, what the AI processes, how keys are encrypted, where data is hosted, how deletion works, and how every change is security-scanned. Self-host for full control.">
+<meta property="og:url" content="https://answerloops.codebunny.net/security.html">
+<meta property="og:image" content="https://answerloops.codebunny.net/assets/img/og/security.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@answerLoops">
+<meta name="twitter:title" content="Security & data handling | answerLoops">
+<meta name="twitter:description" content="What answerLoops can see in each channel, what the AI processes, how keys are encrypted, where data is hosted, how deletion works, and how every change is security-scanned. Self-host for full control.">
+<meta name="twitter:image" content="https://answerloops.codebunny.net/assets/img/og/security.png">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=mx5vdx7u">
+<script>
+(function(d){var h=d.documentElement;h.classList.remove('no-js');h.classList.add('js');
+try{if(localStorage.getItem('al-plain')==='1')h.classList.add('plain-on')}catch(e){}
+if(/[?&]notes=1/.test(location.search))h.classList.add('notes-on');
+setTimeout(function(){if(!h.classList.contains('motion-ready'))h.classList.add('motion-failed')},2500);})(document);
+</script>
+<noscript><style>.term-plain{display:inline!important}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"answerLoops","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://answerloops.com","description":"Open-source AI support for online communities: drafts answers from your knowledge base, checks them with a second AI, and waits for your approval.","license":"https://www.gnu.org/licenses/agpl-3.0.html","offers":[{"@type":"Offer","name":"Standard","price":"49","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"149","priceCurrency":"USD"}],"sameAs":["https://x.com/answerLoops","https://github.com/answerLoops/answerLoops"]}</script>
+
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" data-hdr>
+  <div class="hdr-in wrap">
+    <a class="brand" href="/" aria-label="answerLoops home"><svg class="mark brand-mark" viewBox="4 8 56 50" aria-hidden="true" focusable="false"><path class="mark-line" d="M8.6 53.4 L15 24.8 C16.4 17.6 21.8 12.9 28.8 12.9 C36.4 12.9 42.6 18.8 42.6 26.4 L42.6 42.4 C42.6 48.2 37.8 52.6 31.8 52.6 C25.9 52.6 21.2 47.9 21.2 42 C21.2 36.1 25.9 31.6 31.8 31.6 L41 31.6 C49.2 31.6 55.6 37.8 55.6 45 C55.6 49.4 53.4 52.4 50.6 54" pathLength="1"/><circle class="mark-dot" cx="31.8" cy="42.4" r="3"/></svg><span class="brand-word">answer<b>Loops</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/how-it-works.html">How it works</a>
+      <a href="/integrations.html">Integrations</a>
+      <div class="nav-drop" data-drop>
+        <a href="/use-cases/" class="nav-drop-btn" aria-haspopup="true">Use cases <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <div class="nav-drop-panel">
+          <a href="/use-cases/community-managers.html"><span class="mono">01</span>Community managers</a>
+          <a href="/use-cases/courses-memberships.html"><span class="mono">02</span>Course &amp; membership teams</a>
+          <a href="/use-cases/support-teams.html"><span class="mono">03</span>Customer support teams</a>
+          <a href="/use-cases/devrel-open-source.html"><span class="mono">04</span>DevRel &amp; open-source</a>
+          <a href="/use-cases/creators.html"><span class="mono">05</span>Creators</a>
+          <a href="/use-cases/forum-moderators.html"><span class="mono">06</span>Forum moderators</a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/security.html" aria-current="page">Security</a>
+      <a href="https://answerloops.com/docs" rel="noopener">Docs</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="plain-toggle" type="button" data-plain-toggle aria-pressed="false" title="Explain technical terms in plain English">
+        <span class="plain-switch" aria-hidden="true"></span><span class="plain-label">Plain English</span>
+      </button>
+      <a class="hdr-login" href="https://app.answerloops.com/login">Log in</a>
+      <a class="btn btn-cta btn-sm magnetic" href="https://app.answerloops.com/start-trial">Start free trial</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mmenu"><span class="sr">Menu</span><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" data-mmenu hidden>
+  <div class="mmenu-in">
+    <nav class="mmenu-nav" aria-label="Mobile">
+      <a href="/"><span class="mono">00</span>Home</a>
+      <a href="/how-it-works.html"><span class="mono">01</span>How it works</a>
+      <a href="/integrations.html"><span class="mono">02</span>Integrations</a>
+      <a href="/use-cases/"><span class="mono">03</span>Use cases</a>
+      <a href="/pricing.html"><span class="mono">04</span>Pricing</a>
+      <a href="/security.html" aria-current="page"><span class="mono">05</span>Security</a>
+    </nav>
+    <div class="mmenu-foot">
+      <button class="plain-toggle plain-toggle-lg" type="button" data-plain-toggle aria-pressed="false">
+        <span class="plain-switch" aria-hidden="true"></span><span class="plain-label">Explain tech terms in plain English</span>
+      </button>
+      <div class="mmenu-links">
+        <a href="https://answerloops.com/docs" rel="noopener">Docs</a>
+        <a href="https://app.answerloops.com/login">Log in</a>
+        <a href="https://github.com/answerLoops/answerLoops" rel="noopener">GitHub</a>
+      </div>
+      <a class="btn btn-cta btn-block" href="https://app.answerloops.com/start-trial">Start your 14-day free trial <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Security &amp; data</p>
+      <h1 data-words>What it sees. What it keeps. <em>How it’s protected.</em></h1>
+      <p class="hero-sub" data-reveal>Plain answers to the questions a community or IT lead asks before connecting a support tool — and the open source code to check them against.</p>
+      <div class="btn-row" data-reveal><a class="btn btn-ghost-dark" href="https://github.com/answerLoops/answerLoops" rel="noopener"><svg class="ico ico-brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Read the source</a><a class="btn btn-ghost-dark" href="mailto:security@answerloops.com">Report a vulnerability</a></div>
+    </div>
+    <div class="scorecard" data-reveal data-note="Real, checkable signals only: open source licence, Cycode scanning on every PR, and the current site’s own scan result (94 overall, Design 100, Security 100).">
+      <div class="score-tile"><b>94</b><span>answerloops.com site scan</span></div>
+      <div class="score-tile"><b>100</b><span>Design score</span></div>
+      <div class="score-tile"><b>100</b><span>Security score</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">The short version</p><h2 class="h-xl" data-words>Six things to know <em>before you connect.</em></h2></div>
+      <p class="lead" data-reveal>All taken from answerLoops’ privacy policy and security docs, rewritten in plain English.</p>
+    </div>
+    <div class="sec-grid" data-note="Security detail was thin on the old site. These cards turn the privacy policy and security-scanning docs into something a community manager can forward to IT.">
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>It only sees what you connect</h3><p>Each channel grants just enough access to answer questions there. Channel content is used only to create tickets and generate answers — never for anything else.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Keys and tokens are encrypted</h3><p>Channel tokens, bot secrets and your AI provider keys are encrypted at rest. Saved keys are never displayed again.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Your content isn’t used for training</h3><p>answerLoops does not use ticket, message or knowledge-base content to train models it operates. It doesn’t sell personal data or use it for advertising.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Access is scoped to your team</h3><p>Your organisation’s data is visible only to your team members, enforced at the database query layer.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v9M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Every change is scanned</h3><p>Dependency, secret and code analysis run through Cycode on every pull request. The container image is scanned with Trivy and Snyk; Zizmor audits the GitHub Actions workflows.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><h3>Deletion is real</h3><p>Disconnect a channel and its credentials are deleted immediately. Delete your organisation and everything is purged after a 30-day grace period.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Channel by channel</p><h2 class="h-xl" data-words>Exactly what answerLoops <em>can read.</em></h2></div>
+    <div data-reveal>
+      <table class="data-table">
+        <tbody>
+          <tr><th scope="row">Discord</th><td>Messages in the channels and threads the bot is added to.</td></tr>
+          <tr><th scope="row">Slack</th><td>The specific <span class="term"><span class="term-word">OAuth</span><span class="term-plain"> (the “Sign in with…” style permission screen, so you never hand over a password)</span></span> scopes your workspace approves, for the channels you connect.</td></tr>
+          <tr><th scope="row">Google Chat</th><td>Messages posted in a paired space. Not used to develop or train general-purpose AI models.</td></tr>
+          <tr><th scope="row">Discourse &amp; Circle</th><td>Posts and comments from the categories or spaces you connect.</td></tr>
+          <tr><th scope="row">GitHub</th><td>Issues and Discussions in the repositories you select, via a GitHub App.</td></tr>
+          <tr><th scope="row">Telegram</th><td>Messages sent to the bot directly, or in groups it’s added to.</td></tr>
+          <tr><th scope="row">Email</th><td>Messages forwarded to your connected address, or sent via a Gmail/Outlook mailbox with send-only scopes — the inbox is never read.</td></tr>
+          <tr><th scope="row">Website widget</th><td>Visitor messages, and an email address only if the visitor provides one. Answers come from published articles only — never past tickets or internal notes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">AI processing</p>
+      <h2 class="h-xl" data-words>Where your content <em>goes for an answer.</em></h2>
+      <p class="lead" data-reveal>To draft and review a reply, the model sees the question, the relevant knowledge and recent conversation context.</p>
+      <ul class="ticks" data-reveal>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Included AI usage:</strong> processed through model access provided by answerLoops.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Your own provider:</strong> processed by that provider under its terms. Chat and search (<span class="term"><span class="term-word">embeddings</span><span class="term-plain"> (a searchable index of your articles, so the AI can find the right ones)</span></span>) providers are configured separately.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Your own models:</strong> on Enterprise or self-hosted, nothing has to leave your infrastructure.</span></li>
+      </ul>
+    </div>
+    <div class="sec-grid" style="grid-template-columns:1fr">
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Hosted in the United States</h3><p>If you use answerLoops from outside the US, your data is transferred to and processed in the US.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg><h3>Payments by Stripe</h3><p>answerLoops stores Stripe customer and subscription IDs — never card numbers.</p></article>
+      <article class="sec-card" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7.5" r="1" fill="currentColor"/><circle cx="8" cy="16.5" r="1" fill="currentColor"/></svg><h3>Sub-processors</h3><ul><li>Stripe — payments</li><li>Resend — transactional email</li><li>Cloud hosting and database providers</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Full control</p><h2 class="h-xl" data-words>Or run it on <em>your own servers.</em></h2></div>
+      <p class="lead" data-reveal>The self-hosted edition is free under <span class="term"><span class="term-word">AGPL-3.0</span><span class="term-plain"> (an open-source licence: the code is public and free to run yourself)</span></span>. You become the data controller, choose your models, and keep everything inside your network.</p>
+    </div>
+    <div class="fits">
+      <article class="fit-card" data-reveal><span class="fit-num mono">Already covered</span><h3>Scanned before you pull</h3><p>Every change is checked for vulnerable dependencies, leaked credentials and code-level issues before it merges — it’s already in the code you <code>git clone</code> or <code>docker pull</code>.</p></article>
+      <article class="fit-card" data-reveal><span class="fit-num mono">Yours to set</span><h3>Six settings to get right</h3><p>Set an ENCRYPTION_KEY and a unique AUTH_SECRET, put TLS in front, treat webhook secrets like API keys, and keep Postgres off the public internet.</p><a class="textlink" href="https://answerloops.com/docs/self-hosting/security-scanning" rel="noopener">Security checklist <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Reporting &amp; requests</p><h2 class="h-xl" data-words>Found something? <em>Tell us privately.</em></h2></div>
+    <div class="faq" data-reveal>
+      <details open><summary>How do I report a vulnerability?</summary><div class="ans"><p>Email <a href="mailto:security@answerloops.com">security@answerloops.com</a> with a description, steps to reproduce and the affected component — not a public GitHub issue. You’ll get an acknowledgement within 3 business days, an estimated timeline once confirmed, and a note when the fix ships.</p></div></details>
+      <details><summary>Can I ask for specific data to be deleted?</summary><div class="ans"><p>Yes. Email answerLoops and they’ll act on the request within 30 days. Most rights — access, correction, deletion, portability — can also be exercised from Settings.</p></div></details>
+      <details><summary>What happens to content after I disconnect a channel?</summary><div class="ans"><p>Its stored credentials are deleted immediately and new content stops coming in. Content ingested before disconnecting stays in your ticket and knowledge-base history until your organisation is deleted.</p></div></details>
+      <details><summary>Do you offer a DPA, SSO or audit logs?</summary><div class="ans"><p>For SSO, audit logs, retention, DPA or BAA requirements and service commitments, <a href="mailto:hello@answerloops.com?subject=answerLoops%20%E2%80%94%20custom%20setup">talk to answerLoops</a> about Enterprise.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta-band">
+  <div class="wrap inner">
+    <p class="eyebrow">Try it on real questions</p>
+    <h2 data-words>Connect a channel. Add your docs. <em>Review the first drafts.</em></h2>
+    <p data-reveal>Nothing is sent until you approve it. Try it with real member questions for 14 days — no card.</p>
+    <div class="btn-row" data-reveal>
+      <a class="btn btn-cta magnetic" href="https://app.answerloops.com/start-trial">Start your free trial <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost-dark" href="/pricing.html">See pricing</a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="ftr" data-footer>
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-pitch">
+        <p class="ftr-lede">Members ask. Your docs answer. <em>Your team decides.</em></p>
+        <div class="ftr-ctas">
+          <a class="btn btn-cta magnetic" href="https://app.answerloops.com/start-trial">Start your free trial <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost-dark" href="mailto:hello@answerloops.com?subject=answerLoops%20%E2%80%94%20custom%20setup">Talk to Nathan &amp; Faith</a>
+        </div>
+        <p class="ftr-small mono">14 days · every feature · no card required</p>
+      </div>
+      <div class="ftr-cols">
+        <div><h2 class="ftr-h mono">Product</h2>
+          <a href="/how-it-works.html">How it works</a><a href="/integrations.html">Integrations</a><a href="/pricing.html">Pricing</a><a href="/security.html">Security &amp; data</a><a href="https://answerloops.com/changelog" rel="noopener">Changelog</a></div>
+        <div><h2 class="ftr-h mono">Use cases</h2>
+          <a href="/use-cases/community-managers.html">Community managers</a><a href="/use-cases/courses-memberships.html">Courses &amp; memberships</a><a href="/use-cases/support-teams.html">Support teams</a><a href="/use-cases/devrel-open-source.html">DevRel &amp; open source</a><a href="/use-cases/creators.html">Creators</a><a href="/use-cases/forum-moderators.html">Forum moderators</a></div>
+        <div><h2 class="ftr-h mono">Resources</h2>
+          <a href="https://answerloops.com/docs" rel="noopener">Documentation</a><a href="https://answerloops.com/docs/quickstart-self-host" rel="noopener">Self-hosting</a><a href="https://github.com/answerLoops/answerLoops" rel="noopener">GitHub</a><a href="https://answerloops.com/blog" rel="noopener">Blog</a><a href="https://answerloops.com/about" rel="noopener">About</a></div>
+        <div><h2 class="ftr-h mono">Contact</h2>
+          <a href="mailto:hello@answerloops.com">hello@answerloops.com</a><a href="https://x.com/answerLoops" rel="noopener">X · @answerLoops</a><a href="https://answerloops.com/privacy" rel="noopener">Privacy</a><a href="https://answerloops.com/terms" rel="noopener">Terms</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr-word" aria-hidden="true">
+    <div class="ftr-word-in"><svg class="mark ftr-mark" viewBox="4 8 56 50" aria-hidden="true" focusable="false"><path class="mark-line" d="M8.6 53.4 L15 24.8 C16.4 17.6 21.8 12.9 28.8 12.9 C36.4 12.9 42.6 18.8 42.6 26.4 L42.6 42.4 C42.6 48.2 37.8 52.6 31.8 52.6 C25.9 52.6 21.2 47.9 21.2 42 C21.2 36.1 25.9 31.6 31.8 31.6 L41 31.6 C49.2 31.6 55.6 37.8 55.6 45 C55.6 49.4 53.4 52.4 50.6 54" pathLength="1"/><circle class="mark-dot" cx="31.8" cy="42.4" r="3"/></svg><span class="ftr-letters">answerLoops</span></div>
+  </div>
+  <div class="wrap ftr-base">
+    <span>© 2026 answerLoops · Open source under AGPL-3.0</span>
+    <a href="https://cycode.com" rel="noopener" class="cycode">Secured by <img src="/assets/img/cycode-logo.svg" alt="Cycode" width="85" height="24" loading="lazy"></a>
+    <span class="ftr-credit">Concept preview by Code Bunny</span>
+  </div>
+</footer>
+
+<div class="mbar" data-mbar>
+  <a class="btn btn-cta btn-block" href="https://app.answerloops.com/start-trial">Start free trial <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <span class="mbar-note mono">14 days · no card</span>
+</div>
+<div class="notes-banner mono" data-notes-banner hidden>Notes mode · numbered notes explain each design decision · <a href="?">turn off</a></div>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/site.js?v=mx5vdx7u" defer></script>
+<script src="/assets/js/motion.js?v=mx5vdx7u" defer></script>
+</body>
+</html>

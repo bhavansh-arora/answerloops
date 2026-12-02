@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /preview-pack.html
+
+Sitemap: https://answerloops.codebunny.net/sitemap.xml

@@ -1,0 +1,96 @@
+<section class="hero hero-inner">
+  <div class="wrap hero-grid">
+    <div>
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/use-cases/">Use cases</a><span aria-hidden="true">/</span><span>{{uc_kicker}}</span></nav>
+      <h1 data-words>{{uc_h1}}</h1>
+      <p class="hero-sub" data-reveal>{{uc_lede}}</p>
+      <div class="btn-row" data-reveal><a class="btn btn-cta magnetic" href="{{trialUrl}}">Start your free trial {{icon:arrow}}</a><a class="btn btn-ghost-dark" href="/how-it-works.html">How it works</a></div>
+      <div class="chan-row" data-reveal>{{uc_channels}}</div>
+    </div>
+    <div class="hv" data-reveal role="img" aria-label="Example answer in {{uc_chatChannel}}">
+      <div class="chatcard">
+        <div class="chat-top">{{icon:chat}}<b>{{uc_chatChannel}}</b><span class="chat-status ok">Approved</span></div>
+        <div class="chat-body">
+          <div class="msg"><span class="avatar">{{uc_initial}}</span><div><div class="msg-name">{{uc_chatUser}}</div><p>{{uc_chatQ}}</p></div></div>
+          <div class="draft">
+            <div class="draft-h"><span class="mono">Reviewed answer</span><span class="mono">2 sources</span></div>
+            <p>{{uc_chatA}}</p>
+            <div class="srcs"><span class="src"><span class="cite">1</span>{{uc_chatS1}}</span><span class="src"><span class="cite">2</span>{{uc_chatS2}}</span></div>
+          </div>
+          <div class="review"><div class="review-h">{{icon:shield}}Review agent <small>checked against sources</small></div></div>
+        </div>
+      </div>
+      <span class="hv-float f2">{{icon:users}}Approved by your team</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <p class="eyebrow">Sound familiar?</p>
+    <p class="statement wide" data-light>{{uc_statement}}</p>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">The questions on repeat</p><h2 class="h-xl" data-words>The ones <em>answerLoops takes off your plate.</em></h2></div>
+      <p class="lead" data-reveal>Examples of the recurring questions your docs already answer. answerLoops drafts the reply, cites the guide, and waits for your OK.</p>
+    </div>
+    <ul class="q-cloud">{{uc_questions}}</ul>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How it fits your work</p><h2 class="h-xl" data-words>Built around <em>how you already work.</em></h2></div>
+    <div class="fits">{{uc_fits}}</div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">You stay in charge</p>
+      <h2 class="h-xl" data-words>Nothing posts until <em>you say so.</em></h2>
+      <p class="lead" data-reveal>Every draft is checked by a separate Review agent against the articles it cites. Auto-reply is off on every new channel — switch it on only where you trust it.</p>
+      <ul class="ticks" data-reveal>
+        <li>{{icon:check}}<span>Approve, edit or dismiss each draft.</span></li>
+        <li>{{icon:check}}<span>Choose a confidence threshold per channel.</span></li>
+        <li>{{icon:check}}<span>Questions your docs don’t cover stay with your team.</span></li>
+      </ul>
+      <a class="textlink" href="/how-it-works.html" data-reveal>See the full loop {{icon:arrow}}</a>
+    </div>
+    <div class="shot" data-reveal data-parallax><img src="/assets/img/shots/ticket-detail-review.webp" width="1600" height="1000" loading="lazy" alt="An answerLoops ticket with the AI draft and the Review agent's checks."></div>
+  </div>
+</section>
+
+<section class="sec mintbg" id="calculator">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><p class="eyebrow">Hours-saved calculator</p><h2 class="h-xl" data-words>What would you <em>get back?</em></h2></div>
+      <p class="lead" data-reveal>Your numbers, your assumptions. Change any of them.</p>
+    </div>
+    {{> calculator}}
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="slot" data-reveal data-note="Clearly marked slot for a real quote from this audience. Listed in the README under “Content for the client to confirm”."><span class="mono">Your first {{uc_kicker}} quote goes here</span><q>A real sentence from a {{uc_kicker}} customer about what changed for them.</q><p>Name, role and community — added only with their permission.</p></div>
+    <div style="margin-top:var(--s-8)">
+      <p class="eyebrow">Further reading from answerLoops</p>
+      <div class="reads">{{uc_reads}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mintbg">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Other teams</p><h2 class="h-lg" data-words>Also built <em>for…</em></h2></div>
+    <div class="uc-more">{{uc_others}}</div>
+  </div>
+</section>
+
+{{> cta}}

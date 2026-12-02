@@ -1,0 +1,62 @@
+[
+  {
+    "id": "how",
+    "title": "How a question becomes a reviewed answer",
+    "kicker": ""
+  },
+  {
+    "id": "home",
+    "title": "AI answers for your community, from your own docs",
+    "kicker": ""
+  },
+  {
+    "id": "integrations",
+    "title": "Works wherever your community asks",
+    "kicker": ""
+  },
+  {
+    "id": "pricing",
+    "title": "Clear prices. Limits in plain English.",
+    "kicker": ""
+  },
+  {
+    "id": "security",
+    "title": "What we see, what we keep, how it’s protected",
+    "kicker": ""
+  },
+  {
+    "id": "usecases",
+    "title": "Built for the teams behind communities",
+    "kicker": ""
+  },
+  {
+    "id": "uc-community-managers",
+    "title": "For community managers",
+    "kicker": ""
+  },
+  {
+    "id": "uc-courses-memberships",
+    "title": "For course & membership teams",
+    "kicker": ""
+  },
+  {
+    "id": "uc-support-teams",
+    "title": "For customer support teams",
+    "kicker": ""
+  },
+  {
+    "id": "uc-devrel-open-source",
+    "title": "For DevRel & open-source teams",
+    "kicker": ""
+  },
+  {
+    "id": "uc-creators",
+    "title": "For creators & creative communities",
+    "kicker": ""
+  },
+  {
+    "id": "uc-forum-moderators",
+    "title": "For forum & group moderators",
+    "kicker": ""
+  }
+]

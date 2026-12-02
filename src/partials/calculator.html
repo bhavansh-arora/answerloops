@@ -1,0 +1,39 @@
+<div class="tool" data-calc data-reveal>
+  <div class="tool-in">
+    <div class="field">
+      <div class="field-top"><label for="c-q">Questions your community asks per week</label><span class="num"><input type="number" inputmode="numeric" min="1" max="5000" value="60" data-in="q" aria-label="Questions per week"></span></div>
+      <input class="range" id="c-q" type="range" min="5" max="1000" step="5" value="60" data-in="q">
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="c-m">Minutes to write an answer by hand</label><span class="num"><input type="number" inputmode="numeric" min="1" max="120" value="6" data-in="mins" aria-label="Minutes per answer"><span>min</span></span></div>
+      <input class="range" id="c-m" type="range" min="1" max="30" step="1" value="6" data-in="mins">
+      <small>Finding the earlier explanation, checking it, and writing it again.</small>
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="c-c">Share your docs already cover</label><span class="num"><input type="number" inputmode="numeric" min="0" max="100" value="60" data-in="cover" aria-label="Percent covered by docs"><span>%</span></span></div>
+      <input class="range" id="c-c" type="range" min="0" max="100" step="5" value="60" data-in="cover">
+      <small>Only these get a draft from your knowledge base. The rest still need a person.</small>
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="c-r">Minutes to review a draft</label><span class="num"><input id="c-r" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="1" data-in="review"><span>min</span></span></div>
+      <small>Because nothing posts until someone approves it, we count review time against the savings.</small>
+    </div>
+    <div class="field">
+      <div class="field-top"><label for="c-rate">Value of an hour of your team’s time <span style="font-weight:400;color:var(--text-3)">(optional)</span></label><span class="num"><span>$</span><input id="c-rate" type="number" inputmode="numeric" min="0" max="500" value="35" data-in="rate"></span></div>
+    </div>
+  </div>
+  <div class="tool-out" aria-live="polite">
+    <span class="mono" style="color:var(--teal-hi)">Your estimate</span>
+    <div class="big-out"><span data-out="hours">0</span><small>hours a month</small></div>
+    <dl class="out-rows">
+      <div><dt>Questions a month</dt><dd data-out="perMonth">0</dd></div>
+      <div><dt>Drafted from your docs</dt><dd data-out="drafts">0</dd></div>
+      <div><dt>Still written by a person</dt><dd data-out="manual">0</dd></div>
+      <div><dt>Hours back each week</dt><dd data-out="weekly">0</dd></div>
+      <div><dt>Value of that time</dt><dd data-out="value">—</dd></div>
+    </dl>
+    <div class="rec"><b>Likely fit: <span data-out="plan">Standard</span></b><p data-out="planWhy"></p></div>
+    <a class="btn btn-cta" href="/pricing.html#picker" data-calc-link>Check the plan that fits {{icon:arrow}}</a>
+    <p class="tool-note">An estimate from your inputs, not a promise. Hours saved = drafted questions × (minutes to write − minutes to review). Weeks are averaged at 4.33 a month.</p>
+  </div>
+</div>
