@@ -87,14 +87,15 @@
           <div class="chat-top">{{icon:discord}}<b>#help</b><span class="chat-status"><span class="s-wait">Waiting for your team</span><span class="s-ok">Answered</span></span></div>
           <div class="stage-body">
             <div class="msg lp lp-q"><span class="avatar">M</span><div><div class="msg-name">maya_builds <small>today</small></div><p>Can I power the arm from a 3S LiPo, or will it fry the servos?</p></div></div>
+            <div class="lp-typing" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>answerLoops is searching your docs…</div>
             <div class="draft lp lp-draft">
-              <div class="draft-h"><span class="mono">AI draft answer</span><span class="mono">from your docs</span></div>
+              <div class="draft-h"><span class="mono">AI draft answer</span><span class="mono">2 sources</span></div>
               <p>Not directly. The servo board is rated for 2S (8.4V) at most<span class="cite">1</span>. Put the included 5V regulator between a 3S pack and the board, then recalibrate<span class="cite">2</span>.</p>
               <div class="srcs"><span class="src"><span class="cite">1</span>Power requirements</span><span class="src"><span class="cite">2</span>Wiring the regulator</span></div>
               <div class="actions"><span class="approve">Approve</span><span>Edit</span><span>Dismiss</span></div>
             </div>
             <div class="review lp lp-review">
-              <div class="review-h">{{icon:shield}}Review agent <small>2 articles checked</small></div>
+              <div class="review-h">{{icon:shield}}Review agent <small>Checked against 2 articles</small></div>
               <ul class="checks"><li>{{icon:check}}2S limit matches source 1</li><li>{{icon:check}}Regulator steps match source 2</li></ul>
               <div class="conf"><span>Review confidence</span><span class="conf-bar"><i></i></span><b>94%</b></div>
               <p class="conf-note">How sure the reviewer is that every claim is backed by the cited articles — not an accuracy rate.</p>
@@ -173,17 +174,6 @@
   </div>
 </section>
 
-<section class="sec mintbg" id="calculator" data-note="Hours-saved calculator: every assumption is editable and labelled, so it’s an estimate the visitor builds, not a claim answerLoops makes. Its result feeds the plan picker on Pricing.">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Hours-saved calculator</p>
-      <h2 class="h-xl" data-words>What would your team <em>get back?</em></h2>
-      <p class="lead" data-reveal>Your numbers, your assumptions. Change any of them.</p>
-    </div>
-    {{> calculator}}
-  </div>
-</section>
-
 <section class="sec white">
   <div class="wrap">
     <div class="sec-head split">
@@ -201,7 +191,7 @@
       <div data-reveal><div class="bill-toggle" role="group" aria-label="Billing period"><button type="button" data-bill="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill="annual" aria-pressed="true">Annual <span class="save">Save 20%+</span></button></div></div>
     </div>
     {{> plans}}
-    <p style="margin-top:var(--s-6)" data-reveal><a class="textlink" href="/pricing.html">Compare every feature and find your plan {{icon:arrow}}</a></p>
+    <div class="btn-row" style="margin-top:var(--s-6);gap:var(--s-2) var(--s-6)" data-reveal><a class="textlink" href="/pricing.html#picker">Find the plan that fits {{icon:arrow}}</a><a class="textlink" href="/pricing.html#calculator">Estimate the hours you’d save {{icon:arrow}}</a></div>
   </div>
 </section>
 

@@ -12,11 +12,11 @@
     var walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (n) {
         if (n.nodeType === 3) {
-          var parts = n.textContent.split(/(\s+)/);
+          var parts = n.textContent.split(/([ \t\n\r]+)/);
           var frag = d.createDocumentFragment();
           parts.forEach(function (p) {
             if (!p) return;
-            if (/^\s+$/.test(p)) frag.appendChild(d.createTextNode(p));
+            if (/^[ \t\n\r]+$/.test(p)) frag.appendChild(d.createTextNode(p));
             else { var s = d.createElement('span'); s.className = 'w'; s.textContent = p; frag.appendChild(s); }
           });
           n.parentNode.replaceChild(frag, n);
@@ -30,7 +30,7 @@
   });
   $$('[data-light]').forEach(function (el) {
     if (el.__split) return; el.__split = true;
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    el.innerHTML = el.textContent.trim().split(/[ \t\n\r]+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
   });
   // footer wordmark letters
   $$('.ftr-letters').forEach(function (el) {
@@ -93,7 +93,7 @@
   $$('.statement[data-light]').forEach(function (el) {
     var words = $$('.w', el);
     ST.create({
-      trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: true,
+      trigger: el, start: 'top 88%', end: 'center 60%', scrub: true,
       onUpdate: function (s) { var n = Math.round(s.progress * words.length); words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); },
       onLeave: function () { words.forEach(function (w) { w.classList.add('on'); }); }
     });

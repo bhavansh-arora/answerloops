@@ -33,6 +33,12 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  if ('IntersectionObserver' in window) {
+    var vis = new Set();
+    var endIO = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); h.classList.toggle('mbar-off', vis.size > 0); });
+    $$('.cta-band, .ftr').forEach(function (el) { endIO.observe(el); });
+  }
+
   /* ---------- full-screen mobile menu ---------- */
   var burger = $('[data-burger]'), menu = $('[data-mmenu]');
   var kbOpen = false;
@@ -199,9 +205,10 @@
   var hv = $('[data-hv]');
   if (hv && !reduced) {
     var st = 0;
-    var steps = [1400, 1600, 1700, 3200];
-    var next = function () { st = (st + 1) % 4; hv.setAttribute('data-hv', st); setTimeout(next, steps[st]); };
-    hv.setAttribute('data-hv', '0'); setTimeout(next, steps[0]);
+    var steps = { 1: 1800, 2: 1800, 3: 4200 };
+    st = 3;
+    var next = function () { st = st === 3 ? 1 : st + 1; hv.setAttribute('data-hv', st); setTimeout(next, steps[st]); };
+    hv.setAttribute('data-hv', '3'); setTimeout(next, 4200);
   }
 
   /* ---------- answer-loop demo (step switching; motion.js adds scrub) ---------- */

@@ -157,7 +157,18 @@ const ogList = [];
 for (const { meta, body } of pages) {
   const vars = pageVars(meta);
   vars.content = render(body, vars);
-  const html = render(layout, vars);
+  let html = render(layout, vars);
+  // no one-word last lines: bind the last two words of headings and statements
+  html = html.replace(/(<(?:h1|h2|h3|p class="statement[^"]*")[^>]*>)([\s\S]*?)(<\/(?:h1|h2|h3|p)>)/g, (m, open, inner, close) => {
+    const parts = inner.split(/(<[^>]+>)/);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      if (parts[i].startsWith('<')) continue;
+      const t = parts[i].replace(/\s+$/, '');
+      const k = t.lastIndexOf(' ');
+      if (k > 0) { parts[i] = t.slice(0, k) + '\u00a0' + parts[i].slice(k + 1); break; }
+    }
+    return open + parts.join('') + close;
+  });
   const leftover = html.match(/\{\{[^}]+\}\}/g);
   if (leftover) throw new Error(`Unresolved tokens in ${meta.out}: ${[...new Set(leftover)].join(', ')}`);
   write(meta.out, html);
