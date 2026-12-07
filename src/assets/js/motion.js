@@ -104,14 +104,7 @@
     gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', delay: 0.3 });
   });
 
-  // ---------- answer-loop: the loop line draws as you scroll through the demo ----------
-  var loopSec = d.querySelector('[data-loop]');
-  if (loopSec) {
-    var lp = loopSec.querySelector('.stage-loopsvg .mark-line');
-    if (lp) gsap.fromTo(lp, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: loopSec.querySelector('.loop-steps'), start: 'top 70%', end: 'bottom 70%', scrub: true } });
-    var conf = loopSec.querySelector('.lp-review .conf-bar i');
-    if (conf) gsap.fromTo(conf, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '[data-loop-step="2"]', start: 'top 60%', toggleActions: 'restart none none reverse' } });
-  }
+
 
   // ---------- stacking cards: earlier cards ease back ----------
   $$('[data-stack]').forEach(function (stack) {

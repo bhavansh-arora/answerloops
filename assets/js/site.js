@@ -211,32 +211,55 @@
     hv.setAttribute('data-hv', '3'); setTimeout(next, 4200);
   }
 
-  /* ---------- answer-loop demo (step switching; motion.js adds scrub) ---------- */
+  /* ---------- answer-loop demo: plays by itself while in view; click a step to jump ---------- */
   var stage = $('[data-stage]');
   if (stage) {
+    var loopSecEl = stage.closest('[data-loop]') || d.body;
     var stepEls = $$('[data-loop-step]');
     var rail = $$('[data-rail]', stage);
+    var cur = 0, timer = null, held = false, inView = false, DUR = 3800;
     var setStep = function (n) {
-      if (stage.getAttribute('data-step') === String(n)) return;
+      cur = n;
       stage.setAttribute('data-step', n);
-      stepEls.forEach(function (el, i) { el.classList.toggle('is-active', i === n); });
-      var live = d.querySelector('[data-cap-live]'), src = stepEls[n] && stepEls[n].querySelector('.loop-cap');
-      if (live && src) live.innerHTML = src.innerHTML;
+      stepEls.forEach(function (el, i) { el.classList.toggle('is-active', i === n); el.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
       rail.forEach(function (el) { el.classList.toggle('done', parseInt(el.getAttribute('data-rail'), 10) <= n); });
-      stage.classList.remove('pulse-approve');
-      if (n === 3) { stage.classList.add('pulse-approve'); setTimeout(function () { stage.classList.remove('pulse-approve'); }, 900); }
+      stage.classList.toggle('pulse-approve', false);
+      if (n === 3) { stage.classList.add('pulse-approve'); setTimeout(function () { stage.classList.toggle('pulse-approve', false); }, 900); }
+    };
+    var tick = function () {
+      clearTimeout(timer);
+      loopSecEl.classList.toggle('ticking', false);
+      if (reduced || held || !inView) return;
+      void loopSecEl.offsetWidth;
+      loopSecEl.classList.add('ticking');
+      timer = setTimeout(function () { setStep((cur + 1) % stepEls.length); tick(); }, DUR);
     };
     window.__setLoopStep = setStep;
-    setStep(0);
+    setStep(reduced ? 4 : 0);
+    stepEls.forEach(function (el, i) {
+      el.addEventListener('click', function () { held = true; setStep(i); tick(); });
+    });
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) setStep(parseInt(e.target.closest('[data-loop-step]').getAttribute('data-loop-step'), 10)); });
-      }, { rootMargin: window.innerWidth < 960 ? '-50% 0px -49% 0px' : '-45% 0px -45% 0px' });
-      stepEls.forEach(function (el) { io.observe(el.querySelector('.loop-cap') || el); });
-      var loopSec = d.querySelector('[data-loop] .loop-grid');
-      if (loopSec) new IntersectionObserver(function (en) { h.classList.toggle('in-loop', en[0].isIntersecting); }, { rootMargin: '-10% 0px -10% 0px' }).observe(loopSec);
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; tick(); }, { threshold: 0.35 }).observe(loopSecEl);
     }
   }
+
+  /* ---------- product tour tabs ---------- */
+  $$('[data-tour]').forEach(function (tour) {
+    var tabs = $$('[role="tab"]', tour), panels = $$('[role="tabpanel"]', tour);
+    var show = function (i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+      panels.forEach(function (p, j) { p.classList.toggle('is-on', j === i); });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show((i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true); }
+      });
+    });
+    show(0);
+  });
 
   /* ---------- notes mode (?notes=1) ---------- */
   if (h.classList.contains('notes-on')) {
