@@ -1,6 +1,8 @@
 /* answerLoops preview — motion layer (GSAP + ScrollTrigger + Lenis). Content never depends on this file. */
 (function () {
   'use strict';
+  // keep the main thread free while the welcome logo draws
+  var init = function () {
   var d = document, h = d.documentElement;
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,11 +79,11 @@
     once: true,
     onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true }); }
   });
-  // anything already in view on load (e.g. short pages, deep links)
+  // anything already in view or scrolled past on init (short pages, deep links, scrolling during the welcome)
   requestAnimationFrame(function () {
     $$('[data-reveal]').forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) gsap.to(el, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+      if (r.top < window.innerHeight) gsap.to(el, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
     });
   });
 
@@ -228,4 +230,6 @@
   window.addEventListener('load', refresh);
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(refresh);
   var ro; window.addEventListener('resize', function () { clearTimeout(ro); ro = setTimeout(refresh, 200); });
+  };
+  if (document.documentElement.classList.contains('intro-on')) setTimeout(init, 1450); else init();
 })();

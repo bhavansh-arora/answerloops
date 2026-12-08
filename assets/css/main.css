@@ -1152,3 +1152,24 @@ body::after { mix-blend-mode: normal; opacity: .03; }
 .pt-in .ct-in, .pt-in .ct-ring, .pt-in .ct-foot { animation: ctLeave .45s var(--ease) .35s forwards; }
 .pt-in .ct-panel { animation: ctSlideOut .85s var(--ease-io) .5s forwards; }
 .pt-in .curtain { animation: ctHide 0s linear 1.4s forwards; }
+
+/* =========================================================
+   v11 · logo draws: linear + uniform, every leave animation
+   finishes before navigation so the arriving screen matches
+   ========================================================= */
+.intro .mark-line { animation: drawIn 1.05s linear .12s forwards; }
+.intro .mark-dot { animation: dotIn .32s cubic-bezier(.34, 1.56, .64, 1) 1.17s forwards; }
+
+.pt-out .ct-panel { animation: ctSlideIn .6s var(--ease-io) both; }
+.pt-out .ct-in, .pt-out .ct-foot { animation: ctRise .5s var(--ease) .28s backwards; }
+.pt-out .ct-ring .mark-line { animation: drawIn .8s linear .15s forwards; }
+.pt-out .ct-brand .mark-line { animation: drawIn .6s linear .3s forwards; }
+.pt-out .curtain .ct-brand .mark-dot { animation: ctDot .2s cubic-bezier(.34, 1.56, .64, 1) .88s both, ctPulse 1.4s ease-in-out 1.5s infinite; }
+.ct-bar i { width: 100%; transform-origin: 0 50%; }
+.pt-out .ct-bar i { transform: scaleX(0); animation: ctFill .68s linear .3s forwards; }
+.ct-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); transform: translateX(-100%); opacity: 0; }
+.pt-out .ct-bar::after { animation: ctShine 1.1s ease-in-out 1.3s infinite; }
+.pt-in .ct-bar i, .pt-in .curtain .mark-dot { transform: none; }
+@keyframes ctDot { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes ctFill { to { transform: scaleX(1); } }
+@keyframes ctShine { 0% { transform: translateX(-100%); opacity: 1; } 100% { transform: translateX(100%); opacity: 1; } }

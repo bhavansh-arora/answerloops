@@ -280,7 +280,7 @@
     var pg = d.querySelector('[data-ct-page]'); if (pg) pg.textContent = name;
     try { sessionStorage.setItem('al-pt', '1'); sessionStorage.setItem('al-pt-name', name); } catch (err) {}
     h.classList.remove('pt-in'); h.classList.add('pt-out');
-    setTimeout(function () { location.href = u.href; }, 1000);
+    setTimeout(function () { location.href = u.href; }, 1050);
     clearTimeout(window.__ptSafe);
     window.__ptSafe = setTimeout(clearCurtain, 6000); // navigation cancelled or very slow: never leave the page covered
   });
