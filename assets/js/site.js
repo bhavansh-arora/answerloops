@@ -263,6 +263,22 @@
     if (d.readyState === 'complete') warm(); else window.addEventListener('load', warm);
   });
 
+  /* ---------- page transitions: curtain covers, next page uncovers ---------- */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download') || reduced) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname && u.search === location.search) return;
+    if (/\.(png|webp|svg|xml|txt|pdf|jpg)$/i.test(u.pathname)) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('al-pt', '1'); } catch (err) {}
+    h.classList.remove('pt-in'); h.classList.add('pt-out');
+    setTimeout(function () { location.href = u.href; }, 430);
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { h.classList.remove('pt-out'); h.classList.remove('pt-in'); } });
+
   /* ---------- notes mode (?notes=1) ---------- */
   if (h.classList.contains('notes-on')) {
     var banner = $('[data-notes-banner]'); if (banner) banner.hidden = false;

@@ -154,14 +154,29 @@
     gsap.fromTo(heroFrame, { rotateX: 16, scale: 0.94, y: 0 }, { rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '.hero-home', start: 'top top', end: '+=560', scrub: 0.6 } });
   }
 
+  // every hero gets the spotlight grid
+  $$('.hero').forEach(function (hero) {
+    if (!hero.querySelector('.hero-spot')) { var sp = d.createElement('div'); sp.className = 'hero-spot'; sp.setAttribute('aria-hidden', 'true'); hero.insertBefore(sp, hero.firstChild); }
+    hero.setAttribute('data-spot', '');
+  });
+  // inner-page hero visuals tilt toward the cursor
+  if (hover) {
+    $$('.hero-inner .hero-grid > :last-child').forEach(function (vis) {
+      var hero = vis.closest('.hero');
+      gsap.set(vis, { transformPerspective: 1200 });
+      var rx = gsap.quickTo(vis, 'rotateX', { duration: 0.8, ease: 'power3.out' }), ry = gsap.quickTo(vis, 'rotateY', { duration: 0.8, ease: 'power3.out' });
+      hero.addEventListener('mousemove', function (e) { var r = hero.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 10); rx(-((e.clientY - r.top) / r.height - 0.5) * 8); });
+      hero.addEventListener('mouseleave', function () { rx(0); ry(0); });
+    });
+  }
+
   // cursor spotlight on the hero grid (mouse only)
-  var spotSec = d.querySelector('[data-spot]');
-  if (spotSec && hover) {
+  $$('[data-spot]').forEach(function (spotSec) { if (!hover) return;
     var sx = gsap.quickTo(spotSec, '--mx', { duration: 0.6, ease: 'power3.out' });
     var sy = gsap.quickTo(spotSec, '--my', { duration: 0.6, ease: 'power3.out' });
     spotSec.addEventListener('mousemove', function (e) { var r = spotSec.getBoundingClientRect(); sx(e.clientX - r.left); sy(e.clientY - r.top); spotSec.classList.add('spot-on'); });
     spotSec.addEventListener('mouseleave', function () { spotSec.classList.remove('spot-on'); });
-  }
+  });
 
   // cursor glow on cards (mouse only)
   if (hover) {
@@ -173,13 +188,15 @@
     });
   }
 
-  // count-up numbers in the facts strip
-  $$('.fact b').forEach(function (b) {
+  // count-up numbers (facts, scores): fast, starts as soon as it enters, no width jitter
+  $$('.fact b, .score-tile b').forEach(function (b) {
     var tn = b.firstChild; if (!tn || tn.nodeType !== 3) return;
-    var m = tn.nodeValue.match(/(\d+)(%?)/); if (!m) return;
-    var end = parseInt(m[1], 10), suf = m[2], o = { v: 0 };
-    tn.nodeValue = '0' + suf + ' ';
-    gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: function () { tn.nodeValue = Math.round(o.v) + suf + ' '; } });
+    var m = tn.nodeValue.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+    var pre = m[1], end = parseInt(m[2], 10), suf = m[3], o = { v: 0 };
+    var r = b.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0 && window.scrollY > 0) return; // already on screen: leave it
+    tn.nodeValue = pre + '0' + suf;
+    gsap.to(o, { v: end, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top bottom-=20', once: true }, onUpdate: function () { tn.nodeValue = pre + Math.round(o.v) + suf; } });
   });
 
   // before / after: rows slide in, the "without" lines get struck through
