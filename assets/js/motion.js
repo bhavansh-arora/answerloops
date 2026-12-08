@@ -32,11 +32,7 @@
     if (el.__split) return; el.__split = true;
     el.innerHTML = el.textContent.trim().split(/[ \t\n\r]+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
   });
-  // footer wordmark letters
-  $$('.ftr-letters').forEach(function (el) {
-    if (el.__split) return; el.__split = true;
-    el.innerHTML = el.textContent.split('').map(function (c) { return '<span class="ch">' + c + '</span>'; }).join('');
-  });
+
 
   if (!window.gsap || !window.ScrollTrigger) { h.classList.add('motion-failed'); return; }
   var gsap = window.gsap, ST = window.ScrollTrigger;
@@ -141,15 +137,7 @@
     });
   }
 
-  // ---------- footer wordmark (re-arms: replays after scrolling back up) ----------
-  var fw = d.querySelector('.ftr-word');
-  if (fw) {
-    var chars = $$('.ch', fw), fm = fw.querySelector('.mark-line');
-    var tl = gsap.timeline({ paused: true });
-    tl.fromTo(chars, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.035 }, 0);
-    if (fm) tl.fromTo(fm, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0);
-    ST.create({ trigger: fw, start: 'top 98%', onEnter: function () { tl.restart(); }, onLeaveBack: function () { tl.pause(0); } });
-  }
+
 
   // Recompute after fonts/images settle (tall pages drift otherwise)
   var refresh = function () { ST.refresh(); };

@@ -259,6 +259,8 @@
       });
     });
     show(0);
+    var warm = function () { $$('img', tour).forEach(function (im) { im.loading = 'eager'; }); };
+    if (d.readyState === 'complete') warm(); else window.addEventListener('load', warm);
   });
 
   /* ---------- notes mode (?notes=1) ---------- */
