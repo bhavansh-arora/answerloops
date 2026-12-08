@@ -139,6 +139,73 @@
 
 
 
+  // ---------- v6 · designer motion layer ----------
+  // scroll progress line under the header
+  var hdrEl = d.querySelector('.hdr');
+  if (hdrEl) {
+    var bar = d.createElement('span'); bar.className = 'hdr-progress'; bar.setAttribute('aria-hidden', 'true'); hdrEl.appendChild(bar);
+    gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.2 } });
+  }
+
+  // hero screenshot: tilted in 3D, settles flat as you scroll
+  var heroFrame = d.querySelector('.hero-home .frame');
+  if (heroFrame) {
+    gsap.set(heroFrame, { transformPerspective: 1600, transformOrigin: '50% 0%' });
+    gsap.fromTo(heroFrame, { rotateX: 16, scale: 0.94, y: 0 }, { rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '.hero-home', start: 'top top', end: '+=560', scrub: 0.6 } });
+  }
+
+  // cursor spotlight on the hero grid (mouse only)
+  var spotSec = d.querySelector('[data-spot]');
+  if (spotSec && hover) {
+    var sx = gsap.quickTo(spotSec, '--mx', { duration: 0.6, ease: 'power3.out' });
+    var sy = gsap.quickTo(spotSec, '--my', { duration: 0.6, ease: 'power3.out' });
+    spotSec.addEventListener('mousemove', function (e) { var r = spotSec.getBoundingClientRect(); sx(e.clientX - r.left); sy(e.clientY - r.top); spotSec.classList.add('spot-on'); });
+    spotSec.addEventListener('mouseleave', function () { spotSec.classList.remove('spot-on'); });
+  }
+
+  // cursor glow on cards (mouse only)
+  if (hover) {
+    $$('.tile, .aud-row, .plan, .vs-col, .tour-panel, .fit-card, .sec-card, .int, .fact, .setup-steps li, .uc-mini, .pp-item').forEach(function (card) {
+      var g = d.createElement('span'); g.className = 'spot-glow'; g.setAttribute('aria-hidden', 'true');
+      if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+      card.classList.add('has-glow'); card.appendChild(g);
+      card.addEventListener('mousemove', function (e) { var r = card.getBoundingClientRect(); card.style.setProperty('--gx', (e.clientX - r.left) + 'px'); card.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
+    });
+  }
+
+  // count-up numbers in the facts strip
+  $$('.fact b').forEach(function (b) {
+    var tn = b.firstChild; if (!tn || tn.nodeType !== 3) return;
+    var m = tn.nodeValue.match(/(\d+)(%?)/); if (!m) return;
+    var end = parseInt(m[1], 10), suf = m[2], o = { v: 0 };
+    tn.nodeValue = '0' + suf + ' ';
+    gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: function () { tn.nodeValue = Math.round(o.v) + suf + ' '; } });
+  });
+
+  // before / after: rows slide in, the "without" lines get struck through
+  var vs = d.querySelector('[data-vs]');
+  if (vs) {
+    gsap.from($$('.vs-col', vs), { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: vs, start: 'top 85%', once: true } });
+    gsap.from($$('li', vs), { opacity: 0, x: -12, duration: 0.5, ease: 'power3.out', stagger: 0.06, delay: 0.2, scrollTrigger: { trigger: vs, start: 'top 85%', once: true } });
+    ST.create({ trigger: vs, start: 'top 60%', once: true, onEnter: function () { vs.classList.add('is-in'); } });
+    var mid = vs.querySelector('.vs-mid .mark-line');
+    if (mid) gsap.fromTo(mid, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: vs, start: 'top 70%', once: true } });
+  }
+
+  // staggered lists
+  $$('[data-stagger]').forEach(function (list) {
+    gsap.from(list.children, { opacity: 0, x: 24, duration: 0.6, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: list, start: 'top 88%', once: true } });
+  });
+
+  // closing CTA screenshot drifts up
+  var ctaShot = d.querySelector('[data-cta-shot] img');
+  if (ctaShot) gsap.fromTo(ctaShot, { y: 60 }, { y: 0, ease: 'none', scrollTrigger: { trigger: ctaShot.closest('.cta-card'), start: 'top bottom', end: 'bottom 85%', scrub: 0.5 } });
+
+  // section headlines: soft blur-in for eyebrows
+  $$('.sec .eyebrow, .setup .eyebrow').forEach(function (e) {
+    gsap.from(e, { opacity: 0, y: 8, filter: 'blur(4px)', duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: e, start: 'top 94%', once: true }, clearProps: 'filter' });
+  });
+
   // Recompute after fonts/images settle (tall pages drift otherwise)
   var refresh = function () { ST.refresh(); };
   window.addEventListener('load', refresh);

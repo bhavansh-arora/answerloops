@@ -956,3 +956,69 @@ html:not(.js) .tour-panel + .tour-panel { margin-top: var(--s-4); }
   .mbar .btn { flex: none; width: auto; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn-cta::after, .plan.feat::after, .setup-card::before { animation: none; display: none; } .hero-home .wrap > * { animation: none; } }
+
+/* =========================================================
+   v6 · motion + detail layer
+   ========================================================= */
+/* fine grain over everything: removes the flat "digital" look */
+body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .045; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* scroll progress */
+.hdr-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--grad-accent); transform: scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 12px rgba(95, 211, 230, .6); pointer-events: none; }
+
+/* hero: drifting aurora + cursor spotlight */
+.hero::before { animation: aurora 18s ease-in-out infinite alternate; }
+@keyframes aurora { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-3%, 2%, 0) scale(1.08); } 100% { transform: translate3d(3%, -1%, 0) scale(1.04); } }
+.hero-spot { position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s; background-image: radial-gradient(360px circle at calc(var(--mx, 720) * 1px) calc(var(--my, 300) * 1px), rgba(95, 211, 230, .16), transparent 70%), linear-gradient(rgba(95, 211, 230, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 211, 230, .22) 1px, transparent 1px); background-size: 100% 100%, 64px 64px, 64px 64px; -webkit-mask-image: radial-gradient(260px circle at calc(var(--mx, 720) * 1px) calc(var(--my, 300) * 1px), #000, transparent 75%); mask-image: radial-gradient(260px circle at calc(var(--mx, 720) * 1px) calc(var(--my, 300) * 1px), #000, transparent 75%); }
+.spot-on .hero-spot { opacity: 1; }
+@property --mx { syntax: "<number>"; inherits: true; initial-value: 720; }
+@property --my { syntax: "<number>"; inherits: true; initial-value: 300; }
+
+/* hero frame: keep CSS entrance from fighting the scroll tilt */
+.hero-home .wrap > .frame { animation-fill-mode: backwards; will-change: transform; }
+.hero-home .wrap > * { animation-fill-mode: backwards; }
+
+/* callout cards bob gently */
+.float.f-a { animation: bob 6s ease-in-out infinite; }
+.float.f-b { animation: bob 7s ease-in-out -2.5s infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+/* headline accent: slow moving gradient */
+.hero h1 em, .hero h1 em .w { background-image: linear-gradient(90deg, #5fd3e6, #8ef0d0, #5fd3e6); background-size: 200% 100%; animation: grad 6s linear infinite; }
+@keyframes grad { to { background-position: -200% 0; } }
+
+/* cursor glow on cards */
+.has-glow { isolation: isolate; }
+.spot-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 0; background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(95, 211, 230, .09), transparent 65%); }
+.spot-glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), rgba(95, 211, 230, .55), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.has-glow:hover .spot-glow { opacity: 1; }
+.has-glow > :not(.spot-glow) { position: relative; z-index: 1; }
+.plan.has-glow > .plan-flag { position: absolute; }
+
+/* before / after: strike-through on the problems */
+.vs-before li span { background: linear-gradient(rgba(248, 113, 113, .55), rgba(248, 113, 113, .55)) 0 58% / 0 1px no-repeat; transition: background-size .7s var(--ease), color .5s; }
+.vs.is-in .vs-before li span { background-size: 100% 1px; color: #5f7587; }
+.vs.is-in .vs-before li:nth-child(2) span { transition-delay: .15s; }
+.vs.is-in .vs-before li:nth-child(3) span { transition-delay: .3s; }
+.vs.is-in .vs-before li:nth-child(4) span { transition-delay: .45s; }
+.vs-mid .mark-line { stroke-width: 5.4; }
+
+/* eyebrow detail */
+.sec .eyebrow::before, .setup .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--grad-accent); box-shadow: 0 0 8px rgba(95, 211, 230, .7); }
+.sec-head.center .eyebrow::after { content: ""; width: 18px; height: 1px; background: var(--grad-accent); box-shadow: 0 0 8px rgba(95, 211, 230, .7); }
+
+/* channel row: brighten on hover */
+.m-item { transition: color .25s; }
+@media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } .m-item:hover { color: var(--white); } }
+
+/* tour: image zooms in subtly on switch */
+.js .tour-panel.is-on .tour-shot img { animation: shotIn .9s var(--ease) both; }
+@keyframes shotIn { from { transform: scale(1.04); filter: blur(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .float.f-a, .float.f-b, .hero h1 em, .hero h1 em .w, .js .tour-panel.is-on .tour-shot img { animation: none !important; }
+  .hero-spot { display: none; }
+}
+.vs li { display: block; position: relative; padding-left: 32px; }
+.vs li .ico { position: absolute; left: 0; top: 2px; margin: 0; }
+.vs-before li span { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
