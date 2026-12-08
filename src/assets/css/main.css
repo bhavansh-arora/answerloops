@@ -1087,3 +1087,60 @@ body::after { mix-blend-mode: normal; opacity: .03; }
 }
 .hero-home .wrap > .frame { animation-name: frameFade; }
 @keyframes frameFade { from { opacity: 0; filter: blur(8px); } }
+
+/* =========================================================
+   v8 · branded page-change curtain
+   ========================================================= */
+.pt-in { --d0: .55s; }
+.curtain { background: none; place-items: stretch; }
+.pt-out .curtain, .pt-in .curtain { display: block; animation: none; }
+.ct-layer { position: absolute; inset: 0; }
+.ct-a { background: linear-gradient(135deg, #0787a1, #5fd3e6 60%, #8ef0d0); }
+.ct-b { display: grid; place-items: center; overflow: hidden; background: radial-gradient(55% 60% at 50% 45%, #0a3c66 0%, #052038 45%, #020b16 85%); }
+.ct-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(45% 50% at 50% 50%, #000, transparent 80%); mask-image: radial-gradient(45% 50% at 50% 50%, #000, transparent 80%); }
+.ct-ring { position: absolute; width: min(70vmin, 620px); aspect-ratio: 1; display: grid; place-items: center; opacity: .09; }
+.ct-ring-mark { width: 100%; height: 90%; color: var(--teal-hi); }
+.ct-ring .mark-line { stroke-width: 1.2; }
+.ct-ring .mark-dot { display: none; }
+.ct-in { position: relative; display: grid; justify-items: center; gap: 18px; padding: 0 24px; text-align: center; }
+.ct-brand { display: inline-flex; align-items: center; gap: 12px; }
+.curtain-mark { width: 40px; height: 36px; color: var(--white); }
+.curtain .ct-brand .mark-line { stroke-width: 5; }
+.ct-word { font-size: 1.5rem; font-weight: 600; letter-spacing: -.04em; color: var(--white); }
+.ct-word b { font-weight: 600; color: var(--teal-hi); }
+.ct-dest { display: grid; gap: 4px; justify-items: center; }
+.ct-kicker { color: var(--teal-hi); }
+.ct-page { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.2rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; background: var(--grad-head); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.ct-bar { width: min(240px, 60vw); height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; margin-top: 6px; }
+.ct-bar i { display: block; height: 100%; width: 100%; background: var(--grad-accent); box-shadow: 0 0 12px var(--teal-hi); transform: scaleX(0); transform-origin: 0 50%; }
+.ct-foot { position: absolute; bottom: calc(28px + var(--safe-b)); left: 0; right: 0; text-align: center; color: var(--text-3); }
+
+/* leaving: teal sweep, then the navy panel; logo draws, page name rises, bar fills */
+.pt-out .ct-a { animation: ctUp .42s var(--ease-io) both; }
+.pt-out .ct-b { animation: ctUp .46s var(--ease-io) .09s both; }
+.pt-out .ct-ring .mark-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawIn 1.2s var(--ease-io) .15s forwards; }
+.pt-out .ct-brand .mark-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawIn .55s var(--ease-io) .25s forwards; }
+.pt-out .ct-brand .mark-dot { transform-box: fill-box; transform-origin: center; animation: dotIn .3s var(--ease) .55s backwards; }
+.pt-out .ct-word { animation: ctFade .4s var(--ease) .3s backwards; }
+.pt-out .ct-dest { animation: ctRise .5s var(--ease) .32s backwards; }
+.pt-out .ct-bar i { animation: ctBar .9s var(--ease-io) .3s forwards; }
+.pt-out .ct-foot { animation: ctFade .4s var(--ease) .4s backwards; }
+
+/* arriving: everything already in place, bar completes, panels lift off in sequence */
+.pt-in .curtain { animation: ctHide 0s linear 1.15s forwards; }
+.pt-in .ct-bar i { transform: scaleX(.6); animation: ctBarEnd .35s var(--ease) forwards; }
+.pt-in .ct-in { animation: ctLeave .35s var(--ease) .3s forwards; }
+.pt-in .ct-ring { animation: ctLeave .35s var(--ease) .3s forwards; }
+.pt-in .ct-foot { animation: ctLeave .25s var(--ease) .25s forwards; }
+.pt-in .ct-b { animation: ctOff .6s var(--ease-io) .38s forwards; }
+.pt-in .ct-a { animation: ctOff .6s var(--ease-io) .5s forwards; }
+
+@keyframes ctUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ctOff { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes ctFade { from { opacity: 0; } }
+@keyframes ctRise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+@keyframes ctBar { to { transform: scaleX(.6); } }
+@keyframes ctBarEnd { to { transform: scaleX(1); } }
+@keyframes ctLeave { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes ctHide { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none !important; } }

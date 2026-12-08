@@ -273,9 +273,13 @@
     if (u.pathname === location.pathname && u.search === location.search) return;
     if (/\.(png|webp|svg|xml|txt|pdf|jpg)$/i.test(u.pathname)) return;
     e.preventDefault();
-    try { sessionStorage.setItem('al-pt', '1'); } catch (err) {}
+    var names = { '/': 'Home', '/index.html': 'Home', '/how-it-works.html': 'How it works', '/integrations.html': 'Integrations', '/pricing.html': 'Pricing', '/security.html': 'Security & data', '/use-cases/': 'Use cases', '/use-cases/index.html': 'Use cases', '/use-cases.html': 'Use cases', '/preview-pack.html': 'Preview pack',
+      '/use-cases/community-managers.html': 'Community managers', '/use-cases/courses-memberships.html': 'Courses & memberships', '/use-cases/support-teams.html': 'Customer support', '/use-cases/devrel-open-source.html': 'DevRel & open source', '/use-cases/creators.html': 'Creators', '/use-cases/forum-moderators.html': 'Forum moderators' };
+    var name = names[u.pathname] || (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 32) || 'answerLoops';
+    var pg = d.querySelector('[data-ct-page]'); if (pg) pg.textContent = name;
+    try { sessionStorage.setItem('al-pt', '1'); sessionStorage.setItem('al-pt-name', name); } catch (err) {}
     h.classList.remove('pt-in'); h.classList.add('pt-out');
-    setTimeout(function () { location.href = u.href; }, 430);
+    setTimeout(function () { location.href = u.href; }, 640);
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) { h.classList.remove('pt-out'); h.classList.remove('pt-in'); } });
 

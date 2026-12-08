@@ -40,7 +40,20 @@ setTimeout(function(){if(!h.classList.contains('motion-ready'))h.classList.add('
 <body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="intro" aria-hidden="true"><div class="intro-in">{{mark:intro-mark}}<span class="intro-word">answer<b>Loops</b></span><span class="intro-tag mono">AI answers, approved by your team</span></div></div>
-<div class="curtain" aria-hidden="true">{{mark:curtain-mark}}</div>
+<div class="curtain" aria-hidden="true">
+  <div class="ct-layer ct-a"></div>
+  <div class="ct-layer ct-b">
+    <div class="ct-grid"></div>
+    <div class="ct-ring">{{mark:ct-ring-mark}}</div>
+    <div class="ct-in">
+      <div class="ct-brand">{{mark:curtain-mark}}<span class="ct-word">answer<b>Loops</b></span></div>
+      <div class="ct-dest"><span class="ct-kicker mono">Next stop</span><span class="ct-page" data-ct-page>answerLoops</span></div>
+      <div class="ct-bar"><i></i></div>
+    </div>
+    <span class="ct-foot mono">AI answers · approved by your team</span>
+  </div>
+</div>
+<script>try{var n=sessionStorage.getItem('al-pt-name');if(n){document.querySelector('[data-ct-page]').textContent=n;sessionStorage.removeItem('al-pt-name')}}catch(e){}</script>
 {{> header}}
 <main id="main">
 {{content}}
