@@ -120,7 +120,7 @@
     var anims = tracks.map(function (t) { return t.getAnimations ? t.getAnimations()[0] : null; }).filter(Boolean);
     var target = 1, rate = 1;
     ST.create({ onUpdate: function (s) { target = 1 + Math.min(Math.abs(s.getVelocity()) / 400, 4); } });
-    gsap.ticker.add(function () { rate += (target - rate) * 0.08; target += (1 - target) * 0.05; anims.forEach(function (a) { a.playbackRate = rate; }); });
+    gsap.ticker.add(function () { rate += (target - rate) * 0.08; target += (1 - target) * 0.05; if (Math.abs(rate - (anims.__r || 1)) > 0.02) { anims.__r = rate; anims.forEach(function (a) { if (a.playState !== 'running') a.play(); a.playbackRate = rate; }); } });
   }
 
   // ---------- parallax on screenshots ----------

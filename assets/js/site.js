@@ -237,7 +237,7 @@
     window.__setLoopStep = setStep;
     setStep(reduced ? 4 : 0);
     stepEls.forEach(function (el, i) {
-      el.addEventListener('click', function () { held = true; setStep(i); tick(); });
+      el.addEventListener('click', function () { held = true; setStep(i); tick(); clearTimeout(window.__loopResume); window.__loopResume = setTimeout(function () { held = false; tick(); }, 7000); });
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { inView = en[0].isIntersecting; tick(); }, { threshold: 0.35 }).observe(loopSecEl);
@@ -280,7 +280,7 @@
     var pg = d.querySelector('[data-ct-page]'); if (pg) pg.textContent = name;
     try { sessionStorage.setItem('al-pt', '1'); sessionStorage.setItem('al-pt-name', name); } catch (err) {}
     h.classList.remove('pt-in'); h.classList.add('pt-out');
-    setTimeout(function () { location.href = u.href; }, 440);
+    setTimeout(function () { location.href = u.href; }, 1000);
     clearTimeout(window.__ptSafe);
     window.__ptSafe = setTimeout(clearCurtain, 6000); // navigation cancelled or very slow: never leave the page covered
   });

@@ -1009,7 +1009,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-even
 
 /* channel row: brighten on hover */
 .m-item { transition: color .25s; }
-@media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } .m-item:hover { color: var(--white); } }
+@media (hover: hover) { .m-item:hover { color: var(--white); } }
 
 /* tour: image zooms in subtly on switch */
 .js .tour-panel.is-on .tour-shot img { animation: shotIn .9s var(--ease) both; }
@@ -1140,3 +1140,15 @@ body::after { mix-blend-mode: normal; opacity: .03; }
 @keyframes ctPulse { 50% { transform: scale(1.5); opacity: .6; } }
 @keyframes ctHide { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .curtain { display: none !important; } }
+
+/* v10 · calmer page change: time to read the brand + destination */
+.pt-in { --d0: .75s; }
+.pt-out .ct-panel { animation: ctSlideIn .7s var(--ease-io) both; }
+.pt-out .ct-in, .pt-out .ct-foot { animation: ctRise .55s var(--ease) .32s backwards; }
+.pt-out .ct-ring .mark-line { animation: drawIn 1.6s var(--ease-io) .2s forwards; }
+.pt-out .ct-brand .mark-line { animation: drawIn .8s var(--ease-io) .35s forwards; }
+.pt-out .curtain .ct-brand .mark-dot { animation: ctPulse 1.2s ease-in-out 1s infinite; }
+.pt-out .ct-bar i { animation: ctLoad 1.2s ease-in-out .4s infinite; }
+.pt-in .ct-in, .pt-in .ct-ring, .pt-in .ct-foot { animation: ctLeave .45s var(--ease) .35s forwards; }
+.pt-in .ct-panel { animation: ctSlideOut .85s var(--ease-io) .5s forwards; }
+.pt-in .curtain { animation: ctHide 0s linear 1.4s forwards; }
