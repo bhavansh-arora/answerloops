@@ -157,11 +157,43 @@ const write = (rel, data) => {
   written.push(rel);
 };
 
+// ---------- decorative graphics (aria-hidden, no content claims) ----------
+function orbit(side) {
+  const core = side === 'l' ? '<span class="do-q">?</span>' : mark('do-mark');
+  const chips = side === 'l'
+    ? ['Discord', 'Forum', 'Email']
+    : ['Cited', 'Checked', 'Approved'];
+  return `<span class="deco deco-orbit deco-${side}" aria-hidden="true"><span class="do-ring r1"></span><span class="do-ring r2"></span><span class="do-ring r3"></span>` +
+    `<span class="do-arm a1"><i></i></span><span class="do-arm a2"><i></i></span><span class="do-core">${core}</span>` +
+    chips.map((c, i) => `<span class="do-chip c${i + 1}">${c}</span>`).join('') + `</span>`;
+}
+function decorate(body, meta) {
+  // centered section heads get a question orbit on the left and an answer orbit on the right
+  body = body.replace(/<div class="sec-head center">/g, `<div class="sec-head center">${orbit('l')}${orbit('r')}`);
+  // big statements get a slow loop graphic in the empty space beside them
+  body = body.replace(/(<p class="statement[^"]*"[^>]*>[\s\S]*?<\/p>)/g, `$1<span class="deco deco-loop" aria-hidden="true"><span class="dl-glow"></span>${mark('dl-mark')}<span class="dl-arm"><i></i></span><span class="dl-arm dl-arm2"><i></i></span></span>`);
+  // FAQ: fill the empty column under the heading with a help card
+  if (meta.out !== 'security.html') {
+    body = body.replace(/(<div class="wrap faq-grid">\s*<div>)([\s\S]*?)(<\/div>\s*<div class="faq")/, (m, a, inner, c) => a + inner +
+      `<div class="faq-help" data-reveal><div class="fh-chat" aria-hidden="true"><span class="fh-av">{{mark}}</span><span class="fh-bubble"><i></i><i></i><i></i></span></div>` +
+      `<p class="fh-h">Still have a question?</p><p class="fh-p">Ask the answerLoops team, or search the documentation.</p>` +
+      `<div class="fh-links"><a class="textlink" href="mailto:{{contactEmail}}">{{contactEmail}} {{icon:arrow}}</a><a class="textlink" href="{{docsUrl}}">Read the docs {{icon:arrow}}</a></div></div>` + c);
+  }
+  // integrations: a hub tile fills the last row of the channel grid
+  body = body.replace(/(<div class="int-grid"[^>]*>)/, `$1<div class="int-hub" data-reveal><div class="ih-copy"><p class="eyebrow">One queue</p><p class="ih-h">Nine channels in. One reviewed answer out.</p><p class="ih-p">Whichever channel a question arrives from, it becomes a ticket in the same queue for your team.</p></div>` +
+    `<div class="ih-vis" aria-hidden="true"><div class="ih-ins">${['Discord', 'Slack', 'Discourse', 'Email', '+ 5 more'].map((c) => `<span class="ih-chip">${c}</span>`).join('')}</div>` +
+    `<span class="ih-lw"><svg class="ih-lines" viewBox="0 0 90 200">${[20, 60, 100, 140, 180].map((y, i) => `<path d="M0 ${y} C45 ${y} 45 100 90 100"/>`).join('')}</svg></span>` +
+    `<div class="ih-node">${mark('ih-mark')}</div><span class="ih-out"><i></i></span><span class="ih-chip ih-team">Your team</span></div></div>`);
+  // every hero gets slow drifting light
+  body = body.replace(/(<section class="hero[^"]*"[^>]*>)/, '$1<div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
+  return body;
+}
+
 const layout = read('partials/layout.html');
 const ogList = [];
 for (const { meta, body } of pages) {
   const vars = pageVars(meta);
-  vars.content = render(body, vars);
+  vars.content = render(decorate(body, meta), vars);
   let html = render(layout, vars);
   // no one-word last lines: bind the last two words of headings and statements
   html = html.replace(/(<(?:h1|h2|h3|p class="statement[^"]*")[^>]*>)([\s\S]*?)(<\/(?:h1|h2|h3|p)>)/g, (m, open, inner, close) => {

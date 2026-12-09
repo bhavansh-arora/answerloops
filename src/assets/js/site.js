@@ -263,6 +263,21 @@
     if (d.readyState === 'complete') warm(); else window.addEventListener('load', warm);
   });
 
+  /* ---------- decorative graphics fade in when they come into view ---------- */
+  var decos = $$('.deco');
+  if (decos.length) {
+    if ('IntersectionObserver' in window) {
+      var dio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); dio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+      decos.forEach(function (el) { dio.observe(el); });
+    } else decos.forEach(function (el) { el.classList.add('is-in'); });
+  }
+  // ih-lines: a light pulse travels each incoming line
+  $$('.ih-lines path').forEach(function (path, i) {
+    var dot = d.createElement('span'); dot.className = 'ih-pulse'; dot.style.offsetPath = 'path("' + path.getAttribute('d') + '")';
+    dot.style.animationDelay = (-i * 0.48) + 's';
+    path.closest('.ih-lw').appendChild(dot);
+  });
+
   /* ---------- page transitions: curtain covers, next page uncovers ---------- */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
