@@ -1330,3 +1330,36 @@ body::after { mix-blend-mode: normal; opacity: .03; }
 .dl-mark { color: rgba(95, 211, 230, .15); }
 .dl-mark .mark-dot { opacity: .45; }
 .sec { overflow-x: clip; }
+
+/* =========================================================
+   v14 · page change, restored: the arriving page animates in
+   view (not under the curtain), two-layer branded wipe, and
+   the old page sinks back while the new one rises with it.
+   transform/opacity only.
+   ========================================================= */
+.curtain::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: -2px; background: linear-gradient(180deg, #4cc6dc 0%, #0787a1 50%, #06456b 100%); box-shadow: 0 0 60px 10px rgba(95, 211, 230, .35); will-change: transform; transform: translate3d(0, 100%, 0); }
+
+/* leaving: teal wake leads, dark panel follows, old page recedes */
+.pt-out .curtain::before { animation: ctSlideIn .55s var(--ease-io) both; }
+.pt-out .ct-panel { animation: ctSlideIn .62s var(--ease-io) .08s both; }
+.pt-out .ct-in, .pt-out .ct-foot { animation: ctRise .5s var(--ease) .36s backwards; }
+.pt-out main { animation: ptPageOut .7s var(--ease-io) forwards; transform-origin: 50% 0; }
+.pt-out .hdr > * { animation: ptFade .4s var(--ease) forwards; }
+
+/* arriving: panel lifts away, teal wake trails, new page rises after it */
+.pt-in { --d0: .6s; }
+.pt-in .ct-in, .pt-in .ct-ring, .pt-in .ct-foot { animation: ctLeave .3s var(--ease) 0s forwards; }
+.pt-in .ct-panel { animation: ctSlideOut .72s var(--ease-io) .12s forwards; }
+.pt-in .curtain::before { transform: none; animation: ctSlideOut .72s var(--ease-io) .23s forwards; }
+.pt-in .curtain { animation: ctHide 0s linear 1.02s forwards; }
+.pt-in main { animation: ptPageIn 1s cubic-bezier(.2, .7, .2, 1) .2s backwards; }
+.pt-in .hdr > * { animation: ptHdrIn .6s var(--ease) .55s backwards; }
+
+@keyframes ptPageOut { to { transform: translate3d(0, -48px, 0) scale(.965); opacity: .35; } }
+@keyframes ptPageIn { from { transform: translate3d(0, 96px, 0) scale(.985); opacity: .4; } }
+@keyframes ptFade { to { opacity: 0; } }
+@keyframes ptHdrIn { from { opacity: 0; transform: translate3d(0, -10px, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain::before, .pt-out main, .pt-in main, .pt-in .hdr > *, .pt-out .hdr > * { animation: none !important; }
+}

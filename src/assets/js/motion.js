@@ -7,6 +7,10 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // after a page change, hold first-screen reveals until the curtain has lifted past them
+  var lead = h.classList.contains('pt-in') ? 0.62 : 0;
+  var leadUntil = performance.now() + lead * 1000;
+  var leadLeft = function () { return Math.max(0, (leadUntil - performance.now()) / 1000); };
 
   // Split headings into words (no overflow masks — Safari leaves slivers).
   $$('[data-words]').forEach(function (el) {
@@ -68,7 +72,7 @@
     var words = $$('.w', el);
     var inHero = !!el.closest('.hero');
     gsap.to(words, {
-      opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.035, delay: inHero ? 0.1 : 0,
+      opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.035, delay: inHero ? 0.1 + lead : 0,
       scrollTrigger: inHero ? null : { trigger: el, start: 'top 92%', once: true }
     });
   });
@@ -77,13 +81,13 @@
   ST.batch('[data-reveal]', {
     start: 'top 95%',
     once: true,
-    onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true }); }
+    onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true, delay: leadLeft() }); }
   });
   // anything already in view or scrolled past on init (short pages, deep links, scrolling during the welcome)
   requestAnimationFrame(function () {
     $$('[data-reveal]').forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight) gsap.to(el, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+      if (r.top < window.innerHeight) gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', delay: lead ? lead + Math.max(0, r.top) / window.innerHeight * 0.25 : 0 });
     });
   });
 
@@ -99,7 +103,7 @@
 
   // ---------- hero: logo loop draws itself ----------
   $$('.hv-ring .mark-line, .hero .draw-mark .mark-line').forEach(function (p) {
-    gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', delay: 0.3 });
+    gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', delay: 0.3 + lead });
   });
 
 
